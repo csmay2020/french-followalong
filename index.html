@@ -28,9 +28,12 @@ button.ghost{background:#fff;color:#8a6d3b;border:1px solid #e0cfae;font-size:13
 .goal{display:flex;gap:8px;align-items:flex-start;border:1px solid #e8dcc8;background:#fff;border-radius:10px;padding:10px;margin-top:8px}
 .goal input[type=checkbox]{margin-top:4px;transform:scale(1.3)}
 .goal .gt{flex:1;font-size:14px;line-height:1.6}
-.goal .gt .tag{display:inline-block;font-size:11px;background:#e8a04c;color:#fff;border-radius:999px;padding:1px 8px;margin-right:6px}
 .goal .del{border:0;background:none;color:#b08a5a;font-size:18px;cursor:pointer;padding:0 4px}
 .dim{font-size:13px;color:#7a6a58;margin-top:14px;font-weight:bold}
+.goalgroup{margin-top:6px}
+.goalgroup .dim{cursor:pointer;user-select:none}
+.goalgroup .dim .arrow{display:inline-block;width:18px;color:#e8a04c}
+.goalgroup.collapsed .goal{display:none}
 .status{font-size:13px;color:#7a6a58;margin-top:10px;line-height:1.6}
 .addrow{display:flex;gap:6px;margin-top:8px}
 .addrow input{flex:1}
@@ -45,7 +48,7 @@ button.ghost{background:#fff;color:#8a6d3b;border:1px solid #e0cfae;font-size:13
 .group{margin-top:16px}
 .group h2{font-size:15px;margin:0 0 4px;cursor:pointer;user-select:none}
 .group h2 .arrow{display:inline-block;width:18px;color:#e8a04c}
-.group.collapsed .hint,.group.collapsed .words{display:none}
+.group.collapsed .hint,.group.collapsed .words,.group.collapsed .stripbar{display:none}
 .group .hint{font-size:12px;color:#9a8a76;margin:0 0 8px;line-height:1.5}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .word{border:1px solid #e8dcc8;background:#fff;border-radius:12px;padding:12px 10px;cursor:pointer;text-align:center;position:relative}
@@ -53,7 +56,6 @@ button.ghost{background:#fff;color:#8a6d3b;border:1px solid #e0cfae;font-size:13
 .word .fr{font-size:19px;font-weight:bold}
 .word .zh{font-size:13px;color:#7a6a58;margin-top:4px}
 .word .zh-spk{border:none;background:none;cursor:pointer;font-size:13px;padding:0 0 0 4px}
-.word .spk{font-size:16px;margin-top:6px}
 .word .star{position:absolute;top:6px;right:8px;font-size:16px;color:#d8cbb2;background:none;border:0;cursor:pointer;padding:2px}
 .word .star.on{color:#e8a04c}
 .word.learned{opacity:.75}
@@ -69,6 +71,53 @@ button.ghost{background:#fff;color:#8a6d3b;border:1px solid #e0cfae;font-size:13
 .pausemark{color:#e8a04c;font-size:13px;cursor:pointer;user-select:none;padding:0 1px}
 body.kid .pausemark{font-size:20px}
 .rate-row input[type=range]{flex:1}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>*{flex:0 0 82%;scroll-snap-align:center}
+.words.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none}
+.words.strip::-webkit-scrollbar{display:none}
+.words.strip .word{flex:0 0 43%;scroll-snap-align:center}
+.stripbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.stripbar.single{display:none}
+.strip-arrow{width:38px;height:38px;border-radius:50%;border:1px solid #e0cfae;background:#fff;color:#8a6d3b;font-size:20px;cursor:pointer;padding:0;line-height:1;flex:none}
+.strip-arrow:disabled{opacity:.35;cursor:default}
+.strip-count{font-size:13px;color:#7a6a58;min-width:52px;text-align:center}
+body.kid .strip-arrow{width:46px;height:46px;font-size:24px}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sticker{position:relative;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:132px;padding:8px 4px;overflow:hidden;border:2px dashed #e0cfae;background:#f7f1e6;color:#cbb894;font-size:34px}
+.sticker.got{border-style:solid;cursor:pointer}
+.sticker .em{font-size:38px;line-height:1.15}
+.sticker .nm{font-size:13px;font-weight:bold;color:#5a4632;line-height:1.2}
+.sticker .pill{font-size:10px;border-radius:999px;padding:1px 8px;color:#fff;margin-top:2px}
+.sticker.r-c .pill{background:#b0a892}
+.sticker.r-r{border-color:#a78bfa;box-shadow:0 0 0 2px #ede9fe,0 4px 14px rgba(139,123,255,.35)}
+.sticker.r-r .pill{background:#8b7bff}
+.sticker.r-l{border-color:#f5b301;box-shadow:0 0 0 2px #fef3c7,0 4px 18px rgba(245,179,1,.5)}
+.sticker.r-l .pill{background:#e8a04c}
+.sticker.r-l .spark{position:absolute;top:4px;right:6px;font-size:14px;animation:twinkle 1.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.sticker.got::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+.sticker.got:hover::after{animation:shine .8s ease}
+@keyframes shine{to{transform:translateX(130%)}}
+.sticker.bounce .em{animation:bounce .45s ease}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-6deg)}100%{transform:scale(1)}}
+#celebrateCard{margin:4px auto 0;width:172px}
+#celebrateCard .sticker{min-height:150px;animation:cardIn .5s cubic-bezier(.34,1.56,.64,1) .18s both}
+@keyframes cardIn{from{transform:scale(.3) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#celebrateCard .sticker .em{font-size:64px}
+#celebrateCard .sticker .nm{font-size:16px}
+#celebrate .pop.legendary{border:3px solid #f5b301;box-shadow:0 12px 40px rgba(245,179,1,.45);animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both,glowPulse 1.6s ease-in-out .5s infinite}
+@keyframes glowPulse{0%,100%{box-shadow:0 12px 40px rgba(245,179,1,.45)}50%{box-shadow:0 12px 48px rgba(245,179,1,.85)}}
+.lvlbar{height:14px;background:#f3e2c2;border-radius:999px;overflow:hidden;margin-top:10px}
+.lvlbar i{display:block;height:100%;background:#e8a04c;border-radius:999px;transition:width .4s}
+.star-got{color:#e8a04c;font-weight:700}
+#celebrate{position:fixed;inset:0;background:rgba(58,49,40,.55);display:none;align-items:center;justify-content:center;z-index:60;overflow:hidden}
+#celebrate .pop{background:#fffaf2;border-radius:24px;padding:28px 34px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);position:relative;z-index:2;animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{transform:scale(.5) rotate(-5deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#celebrateBig{font-size:96px;line-height:1.15}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:1}
+.confetti span{position:absolute;top:-50px;font-size:26px;animation:cfall 2.6s ease-in forwards}
+@keyframes cfall{to{transform:translateY(115vh) rotate(320deg)}}
 body.kid .zhlabel{display:none}
 .readcard .zh{font-size:13px;color:#7a6a58;margin-top:6px}
 .readcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -115,12 +164,10 @@ body.kid #navLesson,body.kid #navGoals,body.kid #navDiagnosis{display:none}
 body.kid .card .sub,body.kid .note,body.kid .dim{display:none}
 body.kid .word .zh .zh-text{display:none}
 body.kid .word .zh-spk{font-size:22px}
-body.kid .word .spk{display:none}
 body.kid .readcard .zh{display:none}
 body.kid .controls,body.kid .tabs{display:none}
 body.kid #expandAllBtn,body.kid #collapseAllBtn{display:none}
 body.kid #saveLessonWords{display:none}
-body.kid #savedGroups .ghost{display:none}
 body.kid .word .fr{font-size:23px}
 body.kid .bigbtn{font-size:18px;padding:15px}
 body.kid .readcard .row button{font-size:19px;padding:14px}
@@ -156,6 +203,7 @@ body.kid .hint{display:none}
     <div class="home-sub">Qui es-tu ? · 你是谁？</div>
     <button class="home-btn kid" id="enterKid">🧒 Enfant · 孩子模式</button>
     <button class="home-btn parent" id="enterParent">👩 Parent · 家长模式</button>
+<div id="homeStars" style="font-size:20px;margin-top:12px">⭐ 0 🌱</div>
   </div>
 </div>
 <div class="wrap">
@@ -170,6 +218,7 @@ body.kid .hint{display:none}
 <button id="navRead">🎙️ 朗读跟读</button>
 <button id="navQuiz">📝 理解检查</button>
 <button id="navDiagnosis">🔍 诊断辅导</button>
+<button id="navRewards">🏆 奖励</button>
 </div>
 
 <!-- 课文 -->
@@ -201,7 +250,8 @@ Je m'étire.</textarea>
 
 <div class="card" id="sentCard" style="display:none">
 <h2>课文句子</h2>
-<div id="sentences"></div>
+<div id="sentences" class="strip"></div>
+<div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><span class="strip-count"></span><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
 </div>
 </div>
 
@@ -240,16 +290,13 @@ Je m'étire.</textarea>
 <button class="kidhelp" data-help="vocab">🔊 Écoute</button>
 <div class="kidhelp-zh" data-help="vocab"></div>
 <div id="lessonWordsBox" style="display:none">
-<div class="dim" style="margin-top:4px">本课生词（从上面这篇课文里找出来的）</div>
-<div class="words" id="lessonWords" style="margin-top:8px"></div>
+<div class="dim" style="margin-top:4px">本课生词</div>
+<div class="words strip" id="lessonWords" style="margin-top:8px"></div>
+<div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
 <button class="bigbtn" id="playLessonWords">🔊 本课生词读一遍</button>
-<button class="bigbtn" id="saveLessonWords">💾 把本课生词存入词库</button>
+<button class="ghost" id="saveLessonWords">💾 存入词库</button>
 </div>
-<div id="savedGroupsBox" style="display:none">
-<div class="dim" style="margin-top:16px">📚 我存的生词组（每篇课文存一组，一直留着，不会被新课文顶掉）</div>
-<div id="savedGroups"></div>
-</div>
-<div class="dim" style="margin-top:16px">词库（200 多个词，随便练）</div>
+<div class="dim" style="margin-top:16px">词库</div>
 <div class="tabs">
 <button id="tabTheme" class="active">按主题</button>
 <button id="tabSound">按发音</button>
@@ -264,8 +311,8 @@ Je m'étire.</textarea>
 <input type="range" id="rate" class="rate-slider" min="0.5" max="1.2" step="0.1" value="0.7">
 <span id="rateVal" class="rate-val" style="font-size:13px;color:#7a6a58">0.7</span>
 </div>
-<button class="bigbtn" id="playAll">🔊 词库全部读一遍</button>
 <div class="progress" id="progress"></div>
+<button class="ghost" id="playAll">🔊 词库全部读一遍</button>
 <div id="vocabList"></div>
 <p class="note">发音用这台设备自带的法语语音，不用联网、不用 Key。句子和生词的中文翻译走 Google 免费接口，需要联网。如果点一下没声音，先检查这台设备有没有装法语语音（iPad：设置 → 辅助功能 → 朗读内容 → 声音 → 法语）。</p>
 </div>
@@ -286,7 +333,8 @@ Je m'étire.</textarea>
 <span class="rate-val" style="font-size:13px;color:#7a6a58">0.7</span>
 </div>
 <div class="progress" id="readProgress"></div>
-<div id="readList"><p class="empty">还没导入课文。<br>先去「📖 课文」里粘贴一篇课文，点“整理课文”，句子会出现在这里。</p></div>
+<div id="readList" class="strip"><p class="empty">还没导入课文。<br>先去「📖 课文」里粘贴一篇课文，点“整理课文”，句子会出现在这里。</p></div>
+<div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><span class="strip-count"></span><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
 <p class="note">录音只存在这次打开的页面里，关掉页面就没了；自评结果会保存，下次打开还在。自动打分（哪个词读错了）要等 Azure Key，现在先用录音回放 + 自评顶着。</p>
 </div>
 </div>
@@ -302,11 +350,28 @@ Je m'étire.</textarea>
 <div class="progress" id="quizLast"></div>
 <button class="bigbtn" id="startQuizBtn">▶ 开始检查</button>
 <button class="bigbtn" id="retryWrongBtn" style="display:none;background:#fff;color:#8a6d3b;border:1px solid #e0cfae">🔁 只重练错题</button>
-<div id="quizList"></div>
+<div id="quizList" class="strip"></div>
+<div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><span class="strip-count"></span><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
 </div>
 </div>
 
 <!-- 诊断辅导 -->
+<!-- 奖励：星星 + 贴纸册 -->
+<div class="panel" id="panel-rewards">
+<div class="card">
+<h2>🏆 <span class="zhlabel">奖励</span></h2>
+<button class="kidhelp" data-help="rewards">🔊 Écoute</button>
+<div class="kidhelp-zh" data-help="rewards"></div>
+<div style="margin-top:10px"><span id="rewardLevelEmoji" style="font-size:34px">🌱</span> <span class="zhlabel" id="rewardLevelName" style="font-size:16px">法语小探险家</span></div>
+<div style="font-size:26px;margin-top:6px"><span id="rewardStars">⭐ 0</span></div>
+<div class="lvlbar"><i id="rewardBar" style="width:0%"></i></div>
+<div class="progress zhlabel" id="rewardNext"></div>
+<div class="progress" id="rewardCount"></div>
+<div class="sticker-grid" id="stickerGrid"></div>
+<p class="note zhlabel">答对一道题得 1 颗星，同一道题只奖一次；每满 10 颗星抽 1 张贴纸：普通 6 张、稀有 4 张、传说 2 张（传说最难抽到）；点一张已有的贴纸可以听它的法语名字。集满 12 张。星星和贴纸都存在这台设备上。</p>
+</div>
+</div>
+
 <div class="panel" id="panel-diagnosis">
 <div class="card">
 <h2>🔍 诊断辅导</h2>
@@ -319,21 +384,28 @@ Je m'étire.</textarea>
 
 <p class="note">目标、自评和“会了”的星标只存在这台设备的浏览器里，不上传。</p>
 </div>
+<div id="celebrate">
+<div class="confetti"><span style="left:6%">🎉</span><span style="left:18%;animation-delay:.2s">⭐</span><span style="left:32%;animation-delay:.4s">🎈</span><span style="left:45%;animation-delay:.1s">✨</span><span style="left:58%;animation-delay:.5s">🎉</span><span style="left:70%;animation-delay:.3s">⭐</span><span style="left:82%;animation-delay:.6s">🎈</span><span style="left:92%;animation-delay:.15s">✨</span></div>
+<div class="pop"><div id="celebrateBig">🎉</div><div id="celebrateCard"></div><div id="celebrateText" style="font-size:18px;margin-top:8px"></div><div class="zhlabel" style="font-size:13px;color:#9a8a76;margin-top:6px">点一下就收起来</div></div>
+</div>
 <script>
 /* ============ 顶部导航栏 ============ */
 function switchPanel(name){
-['lesson','goals','vocab','read','quiz','diagnosis'].forEach(function(n){
+['lesson','goals','vocab','read','quiz','diagnosis','rewards'].forEach(function(n){
 document.getElementById('panel-' + n).classList.toggle('active', n === name);
 document.getElementById('nav' + n.charAt(0).toUpperCase() + n.slice(1)).classList.toggle('active', n === name);
 });
 if ('speechSynthesis' in window) speechSynthesis.cancel();
 window.scrollTo(0, 0);
+var panel = document.getElementById('panel-' + name);
+if (panel) Array.prototype.forEach.call(panel.querySelectorAll('.strip'), function(st){ refreshStrip(st); });
 }
 document.getElementById('navLesson').addEventListener('click', function(){ switchPanel('lesson');});
 document.getElementById('navGoals').addEventListener('click', function(){ switchPanel('goals');});
 document.getElementById('navVocab').addEventListener('click', function(){ switchPanel('vocab');});
 document.getElementById('navRead').addEventListener('click', function(){ switchPanel('read');});
 document.getElementById('navQuiz').addEventListener('click', function(){ switchPanel('quiz'); showLastQuiz(); });
+document.getElementById('navRewards').addEventListener('click', function(){ switchPanel('rewards'); renderRewards(); });
 document.getElementById('navDiagnosis').addEventListener('click', function(){ switchPanel('diagnosis'); renderDiagnosis(); });
 
 /* ============ 课文导入与学习目标（第 1 周） ============ */
@@ -341,6 +413,7 @@ var FUNC = ['le','la','les','il','elle','ils','elles','nous','vous','je','tu','e
 var DIMS = {A:'朗读', B:'词汇理解', C:'阅读理解', D:'独立运用'};
 var sentences = [];
 var goals = [];
+var goalCollapsed = {};
 var lessonKey = 'french-mvp-week1-goals';
 var lessonStoreKey = 'french-mvp-lesson';
 
@@ -385,28 +458,41 @@ d.querySelector('.fr').textContent = s;
 box.appendChild(d);
 translateFr(s).then(function(tr){ if (tr) d.querySelector('.zh').textContent = tr; else d.querySelector('.zh').textContent = '';});
 });
+refreshStrip(box);
 }
 function renderGoals(){
 var box = document.getElementById('goals'); box.innerHTML = '';
 var counts = {A:0,B:0,C:0,D:0};
 goals.forEach(function(g){ if (g.on) counts[g.dim]++;});
 document.getElementById('goalCount').textContent = '（已选 ' + goals.filter(function(g){return g.on;}).length + ' 条）';
+var first = true;
 ['A','B','C','D'].forEach(function(dim){
 var list = goals.filter(function(g){ return g.dim === dim;});
 if (!list.length) return;
-var h = document.createElement('div'); h.className = 'dim'; h.textContent = DIMS[dim] + '（' + counts[dim] + ' 条）'; box.appendChild(h);
+var collapsed = goalCollapsed[dim] !== undefined ? goalCollapsed[dim] : !first;
+first = false;
+var gd = document.createElement('div'); gd.className = 'goalgroup' + (collapsed ? ' collapsed' : '');
+var h = document.createElement('div'); h.className = 'dim';
+var arrow = document.createElement('span'); arrow.className = 'arrow'; arrow.textContent = collapsed ? '▸' : '▾';
+h.appendChild(arrow); h.appendChild(document.createTextNode(DIMS[dim] + '（已选 ' + counts[dim] + ' / 共 ' + list.length + ' 条）'));
+h.addEventListener('click', function(){
+goalCollapsed[dim] = !gd.classList.contains('collapsed');
+gd.classList.toggle('collapsed');
+arrow.textContent = gd.classList.contains('collapsed') ? '▸' : '▾';
+});
+gd.appendChild(h);
 list.forEach(function(g){
 var d = document.createElement('div'); d.className = 'goal';
 var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked =!!g.on;
 cb.addEventListener('change', function(){ g.on = cb.checked; renderGoals();});
 var t = document.createElement('div'); t.className = 'gt';
-var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = DIMS[dim];
-t.appendChild(tag); t.appendChild(document.createTextNode(g.text));
+t.appendChild(document.createTextNode(g.text));
 var del = document.createElement('button'); del.className = 'del'; del.textContent = '×';
 del.addEventListener('click', function(){ goals = goals.filter(function(x){ return x!== g;}); renderGoals();});
 d.appendChild(cb); d.appendChild(t); d.appendChild(del);
-box.appendChild(d);
+gd.appendChild(d);
 });
+box.appendChild(gd);
 });
 }
 function buildGoals(){
@@ -467,7 +553,9 @@ applyParsedLesson(true);
 document.getElementById('addGoalBtn').addEventListener('click', function(){
 var t = document.getElementById('newGoalText').value.trim();
 if (!t) return;
-goals.push({dim: document.getElementById('newGoalDim').value, text: t, on: true});
+var nd = document.getElementById('newGoalDim').value;
+goals.push({dim: nd, text: t, on: true});
+goalCollapsed[nd] = false;
 document.getElementById('newGoalText').value = '';
 renderGoals();
 });
@@ -523,12 +611,28 @@ var SOUNDS = [
 var LEARNED_KEY = 'french-vocab-learned';
 var learned = {};
 try { learned = JSON.parse(localStorage.getItem(LEARNED_KEY) || '{}');} catch(e){}
-var SAVED_GROUPS_KEY = 'french-saved-word-groups';
-var savedGroups = [];
-try { savedGroups = JSON.parse(localStorage.getItem(SAVED_GROUPS_KEY) || '[]');} catch(e){}
-function saveSavedGroups(){
-try { localStorage.setItem(SAVED_GROUPS_KEY, JSON.stringify(savedGroups));} catch(e){}
+var MY_WORDS_KEY = 'french-my-words';
+var myWords = [];
+try { myWords = JSON.parse(localStorage.getItem(MY_WORDS_KEY) || '[]');} catch(e){}
+function saveMyWords(){
+try { localStorage.setItem(MY_WORDS_KEY, JSON.stringify(myWords));} catch(e){}
 }
+(function(){
+var old = [];
+try { old = JSON.parse(localStorage.getItem('french-saved-word-groups') || '[]');} catch(e){}
+if (!old.length) return;
+var seen = {};
+myWords.forEach(function(w){ seen[w[0]] = w;});
+old.forEach(function(g){
+(g.words || []).forEach(function(w){
+if (!w || !w[0]) return;
+if (!seen[w[0]]) { seen[w[0]] = w; myWords.push(w);}
+else if (!seen[w[0]][1] && w[1]) { seen[w[0]][1] = w[1];}
+});
+});
+try { localStorage.removeItem('french-saved-word-groups');} catch(e){}
+saveMyWords();
+})();
 var vocabMode = 'theme';
 var collapsedGroups = {};
 var playingAll = false;
@@ -536,8 +640,9 @@ var currentCard = null;
 
 function vocabAllWords(){
 var src = vocabMode === 'theme'? THEMES: SOUNDS;
-var out = [];
-src.forEach(function(g){ g.words.forEach(function(w){ out.push(w);});});
+var out = []; var seen = {};
+myWords.forEach(function(w){ if (!seen[w[0]]) { seen[w[0]] = 1; out.push(w); } });
+src.forEach(function(g){ g.words.forEach(function(w){ if (!seen[w[0]]) { seen[w[0]] = 1; out.push(w); } }); });
 return out;
 }
 function updateProgress(){
@@ -623,7 +728,7 @@ updateProgress();
 }
 function makeWordCard(w, zhText){
 var c = document.createElement('div'); c.className = 'word' + (learned[w[0]]? ' learned': '');
-c.innerHTML = '<button class="star" aria-label="我会了">' + (learned[w[0]]? '★': '☆') + '</button><div class="fr"></div><div class="zh"><span class="zh-text"></span><button class="zh-spk" aria-label="听中文意思">🔊</button></div><div class="spk">🔊 点我听</div>';
+c.innerHTML = '<button class="star" aria-label="我会了">' + (learned[w[0]]? '★': '☆') + '</button><div class="fr"></div><div class="zh"><span class="zh-text"></span><button class="zh-spk" aria-label="听中文意思">🔊</button></div>';
 c.querySelector('.fr').textContent = w[0];
 c.querySelector('.zh-text').textContent = zhText || '翻译中…';
 c.dataset.word = w[0];
@@ -661,63 +766,14 @@ if (!sentences.length) { box.style.display = 'none'; return;}
 box.style.display = 'block';
 grid.innerHTML = '';
 var keys = extractKeyWords();
-if (!keys.length) { grid.innerHTML = '<p class="note">这篇课文里没有找出生词。</p>'; return;}
+if (!keys.length) { grid.innerHTML = '<p class="note">这篇课文里没有找出生词。</p>'; refreshStrip(grid); return;}
 keys.forEach(function(w){
 var c = makeWordCard([w, ''], '');
 grid.appendChild(c);
 if (zhCache[w]) { c.querySelector('.zh-text').textContent = zhCache[w]; }
 else { translateFr(w).then(function(tr){ if (tr) { c.querySelector('.zh-text').textContent = tr; zhCache[w] = tr; saveZhCache(); }}); }
 });
-}
-function renderSavedGroups(){
-var box = document.getElementById('savedGroupsBox');
-var wrap = document.getElementById('savedGroups');
-if (!box || !wrap) return;
-if (!savedGroups.length) { box.style.display = 'none'; wrap.innerHTML = ''; return;}
-box.style.display = 'block';
-wrap.innerHTML = '';
-var q = document.getElementById('search').value.trim().toLowerCase();
-savedGroups.forEach(function(g, gi){
-var words = g.words.filter(function(w){ return !q || w[0].toLowerCase().indexOf(q) !== -1 || (w[1] || '').indexOf(q) !== -1;});
-if (!words.length) return;
-var key = 'saved|' + g.id;
-var collapsed = q ? false : (collapsedGroups[key] !== undefined ? collapsedGroups[key] : gi !== 0);
-var gd = document.createElement('div'); gd.className = 'group' + (collapsed ? ' collapsed' : '');
-var h = document.createElement('h2');
-var arrow = document.createElement('span'); arrow.className = 'arrow'; arrow.textContent = collapsed ? '▸' : '▾';
-h.appendChild(arrow); h.appendChild(document.createTextNode(g.name + '（' + words.length + ' 个词）'));
-h.addEventListener('click', function(){
-collapsedGroups[key] = !gd.classList.contains('collapsed');
-gd.classList.toggle('collapsed');
-arrow.textContent = gd.classList.contains('collapsed') ? '▸' : '▾';
-});
-gd.appendChild(h);
-var meta = document.createElement('p'); meta.className = 'hint'; meta.textContent = '存于 ' + g.date;
-gd.appendChild(meta);
-var grid = document.createElement('div'); grid.className = 'words';
-words.forEach(function(w){
-var c = makeWordCard(w, w[1] || '');
-if (!w[1]) { translateFr(w[0]).then(function(tr){ if (tr) c.querySelector('.zh-text').textContent = tr;});}
-grid.appendChild(c);
-});
-gd.appendChild(grid);
-var row = document.createElement('div');
-var pb = document.createElement('button'); pb.className = 'bigbtn groupPlayBtn'; pb.textContent = kidMode ? '🔊 ▶' : '🔊 这一组读一遍';
-pb.addEventListener('click', function(){
-if (gd.classList.contains('collapsed')) { gd.classList.remove('collapsed'); arrow.textContent = '▾'; collapsedGroups[key] = false;}
-playCards(Array.prototype.slice.call(grid.querySelectorAll('.word')), pb);
-});
-var db = document.createElement('button'); db.className = 'ghost'; db.textContent = '🗑 删除这组';
-db.addEventListener('click', function(){
-if (confirm('删除这一组生词？删了就找不回来了。')) {
-savedGroups = savedGroups.filter(function(x){ return x.id !== g.id;});
-saveSavedGroups(); renderSavedGroups();
-}
-});
-row.appendChild(pb); row.appendChild(db);
-gd.appendChild(row);
-wrap.appendChild(gd);
-});
+refreshStrip(grid);
 }
 document.getElementById('saveLessonWords').addEventListener('click', function(){
 var cards = document.querySelectorAll('#lessonWords .word');
@@ -728,22 +784,22 @@ var zh = c.querySelector('.zh-text').textContent;
 if (zh === '翻译中…') zh = '';
 words.push([c.dataset.word, zh]);
 });
-var name = (document.getElementById('lessonName').value || '').trim() || '课文生词';
-var sig = words.map(function(w){ return w[0];}).sort().join('|');
-var dup = savedGroups.some(function(g){
-return g.name === name && g.words.map(function(w){ return w[0];}).sort().join('|') === sig;
+var have = {};
+myWords.forEach(function(w){ have[w[0]] = w;});
+var added = 0;
+words.forEach(function(w){
+if (!have[w[0]]) { have[w[0]] = w; myWords.push(w); added++; }
+else if (!have[w[0]][1] && w[1]) { have[w[0]][1] = w[1]; }
 });
-if (dup) { alert('这一组生词已经存过了，不用重复存。'); return;}
-var now = new Date();
-var dateStr = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
-savedGroups.unshift({id: 'g' + now.getTime(), name: name, date: dateStr, words: words});
-saveSavedGroups(); renderSavedGroups();
-alert('存好了：' + name + '，共 ' + words.length + ' 个词。在生词页往下翻，“我存的生词组”里能找到。');
+if (!added) { alert('这些词已经在词库的“我的生词”里了，不用重复存。'); return;}
+saveMyWords(); renderVocab();
+alert('存好了：新增 ' + added + ' 个词到词库的“我的生词”里。');
 });
 function renderVocab(){
 var q = document.getElementById('search').value.trim().toLowerCase();
 var box = document.getElementById('vocabList'); box.innerHTML = '';
 var src = vocabMode === 'theme'? THEMES: SOUNDS;
+if (myWords.length) src = [{title:'📚 我的生词', words: myWords}].concat(src);
 src.forEach(function(g, gi){
 var words = g.words.filter(function(w){ return!q || w[0].toLowerCase().indexOf(q)!== -1 || w[1].indexOf(q)!== -1;});
 if (!words.length) return;
@@ -757,15 +813,20 @@ h.addEventListener('click', function(){
 collapsedGroups[key] = !gd.classList.contains('collapsed');
 gd.classList.toggle('collapsed');
 arrow.textContent = gd.classList.contains('collapsed') ? '▸' : '▾';
+refreshStrip(grid);
 });
 gd.appendChild(h);
 if (g.hint) { var hi = document.createElement('p'); hi.className = 'hint'; hi.textContent = g.hint; gd.appendChild(hi);}
-var grid = document.createElement('div'); grid.className = 'words';
-words.forEach(function(w){ grid.appendChild(makeWordCard(w, w[1]));});
-gd.appendChild(grid); box.appendChild(gd);
+var grid = document.createElement('div'); grid.className = 'words strip';
+words.forEach(function(w){
+var c = makeWordCard(w, w[1]);
+if (!w[1]) { translateFr(w[0]).then(function(tr){ if (!tr) return; c.querySelector('.zh-text').textContent = tr; if (myWords.indexOf(w) !== -1) { w[1] = tr; saveMyWords(); } }); }
+grid.appendChild(c);
+});
+gd.appendChild(grid); gd.appendChild(makeStripbar(false)); box.appendChild(gd);
+refreshStrip(grid);
 });
 updateProgress();
-renderSavedGroups();
 }
 function stopAll(){
 playingAll = false;
@@ -776,13 +837,12 @@ b.classList.remove('stop');
 var lb = document.getElementById('playLessonWords');
 lb.textContent = kidMode ? '🔊 ▶' : '🔊 本课生词读一遍';
 lb.classList.remove('stop');
-document.querySelectorAll('.groupPlayBtn').forEach(function(x){ x.textContent = kidMode ? '🔊 ▶' : '🔊 这一组读一遍'; x.classList.remove('stop');});
 }
 function playCards(cards, btn){
 if (playingAll) { stopAll(); return;}
 if (!cards.length) return;
 playingAll = true;
-btn.textContent = kidMode ? '⏹' : '⏹ 停止';
+btn.textContent = btn.classList.contains('icon') ? '⏹' : (kidMode ? '⏹' : '⏹ 停止');
 btn.classList.add('stop');
 var i = 0;
 function next(){
@@ -866,6 +926,7 @@ box.innerHTML = '';
 if (!sentences.length) {
 box.innerHTML = '<p class="empty">还没导入课文。<br>先去「📖 课文」里粘贴一篇课文，点“整理课文”，句子会出现在这里。</p>';
 updateReadProgress();
+refreshStrip(box);
 return;
 }
 var r = lessonRatings();
@@ -919,6 +980,7 @@ card.appendChild(fr); card.appendChild(zh); card.appendChild(row); card.appendCh
 box.appendChild(card);
 });
 updateReadProgress();
+refreshStrip(box);
 }
 async function toggleRec(i, btn, audioEl){
 if (mediaRecorder && mediaRecorder.state === 'recording') {
@@ -1073,6 +1135,7 @@ function renderQuiz(){
         var ok = opt === q.answer;
         q.result = ok ? 'right' : 'wrong';
         quizAnswered++; if (ok) quizCorrect++;
+        var gotStar = ok ? awardStar(q) : false;
         Array.prototype.forEach.call(opts.querySelectorAll('.ans'), function(x){
           x.disabled = true;
           if (x.textContent === q.answer) x.classList.add('correct');
@@ -1081,6 +1144,7 @@ function renderQuiz(){
         Array.prototype.forEach.call(opts.querySelectorAll('.optspk'), function(x){ x.disabled = true; });
         var fb = document.createElement('div'); fb.className = 'fb';
         fb.textContent = kidMode ? (ok ? '✓ 😊' : '✗ → ' + q.answer) : (ok ? '✓ 答对了。' : '✗ 答错了。正确答案是：' + q.answer + (q.kind === 'word' ? '（' + q.word + '）' : ''));
+        if (gotStar) { var sg = document.createElement('span'); sg.className = 'star-got'; sg.textContent = kidMode ? ' ⭐' : ' ⭐ +1'; fb.appendChild(sg); }
         if (kidMode && (q.kind === 'word' || q.kind === 'sent')) {
           var fsp = document.createElement('button'); fsp.className = 'qspk'; fsp.textContent = '🔊';
           fsp.addEventListener('click', function(){ speak(q.answer, null, null, 'zh-CN'); });
@@ -1104,6 +1168,7 @@ function renderQuiz(){
     if (q.kind === 'listen' || q.kind === 'listenSent' || q.kind === 'picListen') setTimeout(function(){ speak(q.word, null); }, 300 + qi * 100);
   });
   updateQuizProgress();
+  refreshStrip(box);
 }
 var EMOJI = {'un':'1️⃣','deux':'2️⃣','trois':'3️⃣','quatre':'4️⃣','cinq':'5️⃣','six':'6️⃣','sept':'7️⃣','huit':'8️⃣','neuf':'9️⃣','dix':'🔟','rouge':'🔴','bleu':'🔵','vert':'🟢','jaune':'🟡','orange':'🟠','noir':'⚫','blanc':'⚪','rose':'🩷','maman':'👩','papa':'👨','mère':'👩','père':'👨','bébé':'👶','frère':'👦','sœur':'👧','fille':'👧','garçon':'👦','enfant':'🧒','famille':'👨‍👩‍👧','grand-mère':'👵','grand-père':'👴','ami':'🧑‍🤝‍🧑','chat':'🐱','chien':'🐶','oiseau':'🐦','poisson':'🐟','lapin':'🐰','lion':'🦁','cheval':'🐴','canard':'🦆','souris':'🐭','éléphant':'🐘','poule':'🐔','cochon':'🐷','vache':'🐮','mouton':'🐑','singe':'🐵','serpent':'🐍','grenouille':'🐸','papillon':'🦋','tête':'🧑','main':'✋','pied':'🦶','œil':'👀','nez':'👃','bouche':'👄','oreille':'👂','bras':'💪','visage':'😊','cheveux':'💇','dents':'🦷','langue':'👅','doigt':'👆','jambe':'🦵','cœur':'❤️','pain':'🍞','lait':'🥛','pomme':'🍎','fromage':'🧀','chocolat':'🍫','banane':'🍌','eau':'💧','jus':'🧃','gâteau':'🍰','riz':'🍚','viande':'🍖','pomme de terre':'🥔','carotte':'🥕','tomate':'🍅','beurre':'🧈','œuf':'🥚','glace':'🍦','bonbon':'🍬','soupe':'🍲','café':'☕','école':'🏫','livre':'📕','crayon':'✏️','chaise':'🪑','sac':'🎒','professeur':'👩‍🏫','élève':'🧑‍🎓','cahier':'📓','stylo':'🖊️','règle':'📏','ciseaux':'✂️','bibliothèque':'📚','manger':'🍽️','boire':'🥤','jouer':'⚽','lire':'📖','écrire':'✍️','courir':'🏃','dormir':'😴','nager':'🏊','chanter':'🎤','danser':'💃','dessiner':'🎨','regarder':'👀','parler':'💬','écouter':'🎧','chemise':'👔','pantalon':'👖','robe':'👗','chaussures':'👟','chapeau':'🧢','manteau':'🧥','chaussettes':'🧦','gants':'🧤','écharpe':'🧣','soleil':'☀️','lune':'🌙','étoile':'⭐','nuage':'☁️','pluie':'🌧️','neige':'❄️','vent':'💨','arbre':'🌳','fleur':'🌸','montagne':'⛰️','rivière':'🏞️','mer':'🌊','maison':'🏠','bateau':'⛵','jardin':'🌷','magasin':'🏪','hôpital':'🏥','cuisine':'🍳','chambre':'🛏️','salon':'🛋️','rue':'🛣️','ville':'🏙️','content':'😄','triste':'😢','fatigué':'🥱','chaud':'🥵','froid':'🥶','nouveau':'🆕','bon':'👍','chanson':'🎵','télévision':'📺','argent':'💰','question':'❓','nombre':'🔢','histoire':'📗','monde':'🌍','lentement':'🐢','matin':'🌅','soir':'🌆','nuit':'🌃'};
 function emojiOf(fr){
@@ -1313,6 +1378,9 @@ function renderDiagnosis(){
   var h = document.createElement('div'); h.className = 'diagsec';
   h.innerHTML = '<h3>需要辅导（' + weak.length + ' 项，先给提示，不直接给答案）</h3>';
   listBox.appendChild(h);
+  var strip = document.createElement('div'); strip.className = 'strip';
+  listBox.appendChild(strip);
+  listBox.appendChild(makeStripbar(true));
   weak.forEach(function(it){
     var card = document.createElement('div'); card.className = 'tutor';
     var t = document.createElement('div'); t.className = 't';
@@ -1360,8 +1428,9 @@ function renderDiagnosis(){
     });
     row.appendChild(listenBtn); row.appendChild(nextBtn); row.appendChild(ansBtn);
     card.appendChild(t); card.appendChild(why); card.appendChild(hintBox); card.appendChild(row); card.appendChild(ansBox);
-    listBox.appendChild(card);
+    strip.appendChild(card);
   });
+  refreshStrip(strip);
 }
 document.getElementById('refreshDiagBtn').addEventListener('click', function(){ renderDiagnosis(); });
 
@@ -1444,13 +1513,173 @@ document.getElementById('ocrInput').addEventListener('change', async function(e)
   e.target.value = '';
 });
 
+/* ============ 横向卡片条：滑动 + 箭头 ============ */
+function stripStep(strip){
+var c = strip.children[0];
+return c ? c.offsetWidth + 10 : 0;
+}
+function refreshStrip(strip){
+if (!strip) return;
+if (!strip.clientWidth) return;
+var bar = strip.nextElementSibling;
+if (!bar || !bar.classList || !bar.classList.contains('stripbar')) return;
+var n = strip.children.length;
+bar.classList.toggle('single', n <= 1);
+var count = bar.querySelector('.strip-count');
+if (count) count.textContent = n ? Math.min(n - 1, Math.round(strip.scrollLeft / Math.max(1, stripStep(strip)))) + 1 + ' / ' + n : '';
+var prev = bar.querySelector('.strip-prev'), next = bar.querySelector('.strip-next');
+if (prev) prev.disabled = strip.scrollLeft <= 4;
+if (next) next.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 4;
+}
+function makeStripbar(withCount){
+var bar = document.createElement('div'); bar.className = 'stripbar';
+var prev = document.createElement('button'); prev.className = 'strip-arrow strip-prev'; prev.textContent = '‹'; prev.setAttribute('aria-label', '上一个');
+var next = document.createElement('button'); next.className = 'strip-arrow strip-next'; next.textContent = '›'; next.setAttribute('aria-label', '下一个');
+bar.appendChild(prev);
+if (withCount) { var c = document.createElement('span'); c.className = 'strip-count'; bar.appendChild(c); }
+bar.appendChild(next);
+return bar;
+}
+document.addEventListener('click', function(ev){
+var b = ev.target && ev.target.closest ? ev.target.closest('.strip-arrow') : null;
+if (!b || b.disabled) return;
+var bar = b.parentElement; if (!bar) return;
+var strip = bar.previousElementSibling;
+if (!strip || !strip.classList || !strip.classList.contains('strip')) return;
+var step = stripStep(strip); if (!step) return;
+strip.scrollBy({left: (b.classList.contains('strip-next') ? 1 : -1) * step, behavior: 'smooth'});
+});
+document.addEventListener('scroll', function(ev){
+var t = ev.target;
+if (t && t.classList && t.classList.contains('strip')) refreshStrip(t);
+}, true);
+
+/* ============ 奖励：星星 + 等级 + 贴纸册 ============ */
+var STICKERS = [
+{e:'🐶',fr:'chien',zh:'小狗',r:'c',g:['#fff3c4','#ffd166']},
+{e:'🐱',fr:'chat',zh:'小猫',r:'c',g:['#ffe0ec','#ffb3d1']},
+{e:'🦊',fr:'renard',zh:'狐狸',r:'c',g:['#ffe8cc','#ffb26b']},
+{e:'🐼',fr:'panda',zh:'熊猫',r:'c',g:['#eef2e6','#cfe3c0']},
+{e:'🐸',fr:'grenouille',zh:'青蛙',r:'c',g:['#dcf7c5','#8fd96a']},
+{e:'🦁',fr:'lion',zh:'狮子',r:'c',g:['#ffedbe','#f7b733']},
+{e:'🐵',fr:'singe',zh:'猴子',r:'r',g:['#ffe9c9','#f2a65a']},
+{e:'🦄',fr:'licorne',zh:'独角兽',r:'l',g:['#f1dcff','#c99aff']},
+{e:'🐳',fr:'baleine',zh:'鲸鱼',r:'r',g:['#cfeeff','#7cc4ff']},
+{e:'🚀',fr:'fusée',zh:'火箭',r:'r',g:['#e2dcff','#a89bff']},
+{e:'🎈',fr:'ballon',zh:'气球',r:'r',g:['#ffe3ef','#ff9ec7']},
+{e:'🌈',fr:'arc-en-ciel',zh:'彩虹',r:'l',g:['#fff0b3','#ffb347']}
+];
+function stickerByEmoji(e){ for (var i = 0; i < STICKERS.length; i++) { if (STICKERS[i].e === e) return STICKERS[i]; } return null; }
+function stickerCardHTML(s, got){
+if (!got) return '<div class="sticker" data-e="' + s.e + '">❓</div>';
+var pill = s.r === 'l' ? 'Légendaire' : (s.r === 'r' ? 'Rare' : 'Commun');
+var spark = s.r === 'l' ? '<span class="spark">✨</span>' : '';
+return '<div class="sticker got r-' + s.r + '" data-e="' + s.e + '" style="background:linear-gradient(135deg,' + s.g[0] + ',' + s.g[1] + ')">' + spark + '<span class="em">' + s.e + '</span><span class="nm">' + s.fr + '</span><span class="zhlabel" style="font-size:11px;color:#8a7a63;line-height:1.2">' + s.zh + '</span><span class="pill">' + pill + '</span></div>';
+}
+function pickSticker(owned){
+var rest = STICKERS.filter(function(s){ return owned.indexOf(s.e) === -1; });
+if (!rest.length) return null;
+var tiers = [{r:'c',w:55},{r:'r',w:32},{r:'l',w:13}];
+var avail = tiers.filter(function(t){ return rest.some(function(s){ return s.r === t.r; }); });
+var total = 0; avail.forEach(function(t){ total += t.w; });
+var roll = Math.random() * total, acc = 0, tier = avail[0].r;
+for (var i = 0; i < avail.length; i++) { acc += avail[i].w; if (roll < acc) { tier = avail[i].r; break; } }
+var pool = rest.filter(function(s){ return s.r === tier; });
+return pool[Math.floor(Math.random() * pool.length)];
+}
+var LEVELS = [{min:0,name:'法语小探险家',emoji:'🌱'},{min:10,name:'法语小勇士',emoji:'🌿'},{min:25,name:'法语小明星',emoji:'🌳'},{min:50,name:'法语小冠军',emoji:'⭐'},{min:100,name:'法语小大师',emoji:'👑'}];
+var STARS_KEY = 'french-stars', AWARDED_KEY = 'french-stars-awarded', STICKERS_KEY = 'french-stickers';
+function loadStars(){ try { return parseInt(localStorage.getItem(STARS_KEY) || '0', 10) || 0; } catch(e){ return 0; } }
+function loadAwarded(){ try { return JSON.parse(localStorage.getItem(AWARDED_KEY) || '[]'); } catch(e){ return []; } }
+function loadStickers(){ try { return JSON.parse(localStorage.getItem(STICKERS_KEY) || '[]'); } catch(e){ return []; } }
+function saveRewards(stars, awarded, stickers){ try { localStorage.setItem(STARS_KEY, String(stars)); localStorage.setItem(AWARDED_KEY, JSON.stringify(awarded)); localStorage.setItem(STICKERS_KEY, JSON.stringify(stickers)); } catch(e){} }
+function levelOf(stars){ var lv = LEVELS[0]; for (var i = 0; i < LEVELS.length; i++) { if (stars >= LEVELS[i].min) lv = LEVELS[i]; } return lv; }
+function nextLevelOf(stars){ for (var i = 0; i < LEVELS.length; i++) { if (stars < LEVELS[i].min) return LEVELS[i]; } return null; }
+function questionKey(q){ return q.kind + '|' + (q.word || q.text || q.pic || ''); }
+function awardStar(q){
+var key = questionKey(q);
+var awarded = loadAwarded();
+if (awarded.indexOf(key) !== -1) return false;
+var stars = loadStars(); var stickers = loadStickers();
+var oldLevel = levelOf(stars);
+awarded.push(key); stars++;
+saveRewards(stars, awarded, stickers);
+var newSticker = null;
+if (Math.floor(stars / 10) > stickers.length && stickers.length < STICKERS.length) {
+var pick = pickSticker(stickers);
+if (pick) { newSticker = pick; stickers.push(pick.e); saveRewards(stars, awarded, stickers); }
+}
+var newLevel = levelOf(stars);
+renderRewards();
+if (newSticker) celebrate(newSticker, newLevel !== oldLevel ? newLevel : null);
+else if (newLevel !== oldLevel) celebrate(null, newLevel);
+return true;
+}
+function renderRewards(){
+var stars = loadStars(); var stickers = loadStickers();
+var lv = levelOf(stars); var nx = nextLevelOf(stars);
+var hs = document.getElementById('homeStars'); if (hs) hs.textContent = '⭐ ' + stars + '  ' + lv.emoji;
+var rs = document.getElementById('rewardStars'); if (rs) rs.textContent = '⭐ ' + stars;
+var le = document.getElementById('rewardLevelEmoji'); if (le) le.textContent = lv.emoji;
+var ln = document.getElementById('rewardLevelName'); if (ln) ln.textContent = lv.name;
+var bar = document.getElementById('rewardBar');
+if (bar) bar.style.width = nx ? Math.round((stars - lv.min) / (nx.min - lv.min) * 100) + '%' : '100%';
+var rn = document.getElementById('rewardNext');
+if (rn) rn.textContent = nx ? ('再得 ' + (nx.min - stars) + ' 颗星，升到' + nx.name + ' ' + nx.emoji) : '已经是最高级啦 👑';
+var grid = document.getElementById('stickerGrid');
+if (grid) {
+grid.innerHTML = STICKERS.map(function(s){ return stickerCardHTML(s, stickers.indexOf(s.e) !== -1); }).join('');
+}
+var rc = document.getElementById('rewardCount');
+if (rc) rc.textContent = 'Autocollants : ' + stickers.length + ' / ' + STICKERS.length;
+}
+var celebrateTimer = null;
+function celebrate(sticker, level){
+var ov = document.getElementById('celebrate');
+var big = document.getElementById('celebrateBig');
+var txt = document.getElementById('celebrateText');
+var card = document.getElementById('celebrateCard');
+var pop = ov.querySelector('.pop');
+if (sticker) {
+big.textContent = '🎉';
+if (card) card.innerHTML = stickerCardHTML(sticker, true);
+if (pop) pop.classList.toggle('legendary', sticker.r === 'l');
+} else {
+big.textContent = level ? level.emoji : '🎉';
+if (card) card.innerHTML = '';
+if (pop) pop.classList.remove('legendary');
+}
+var t = '';
+if (sticker) t = '新贴纸！' + sticker.fr + (sticker.r === 'l' ? ' ✨ 传说贴纸！' : '！');
+if (level) t += (t ? ' 还升到' : '升级啦！') + level.name + ' ' + level.emoji;
+if (kidMode) t = '';
+txt.textContent = t;
+ov.style.display = 'none';
+void ov.offsetWidth;
+ov.style.display = 'flex';
+if (celebrateTimer) clearTimeout(celebrateTimer);
+celebrateTimer = setTimeout(function(){ ov.style.display = 'none'; }, 5000);
+}
+var celebrateEl = document.getElementById('celebrate');
+if (celebrateEl) celebrateEl.addEventListener('click', function(){ this.style.display = 'none'; if (celebrateTimer) clearTimeout(celebrateTimer); });
+var stickerGridEl = document.getElementById('stickerGrid');
+if (stickerGridEl) stickerGridEl.addEventListener('click', function(ev){
+var t = ev.target && ev.target.closest ? ev.target.closest('.sticker.got') : null;
+if (!t) return;
+var s = stickerByEmoji(t.getAttribute('data-e'));
+if (!s) return;
+speak(s.fr, null);
+t.classList.remove('bounce'); void t.offsetWidth; t.classList.add('bounce');
+});
+
 /* ============ 孩子模式 ============ */
 var kidMode = false;
 try { kidMode = localStorage.getItem('french-kid-mode') === '1';} catch(e){}
 var KID_HELP = {
 vocab: {fr: 'Touche un mot pour l’entendre. Écoute bien !', zh: '点一个词，就能听到它的读音。仔细听！'},
 read: {fr: 'Écoute la phrase. Après, enregistre ta voix. Après, choisis un visage.', zh: '先听这句话，然后录下自己的声音，再选一个表情。'},
-quiz: {fr: 'Écoute bien, et choisis la bonne réponse.', zh: '仔细听，选出正确的答案。'}
+quiz: {fr: 'Écoute bien, et choisis la bonne réponse.', zh: '仔细听，选出正确的答案。'},
+rewards: {fr: 'Regarde tes étoiles et tes autocollants !', zh: '看看你的星星和贴纸吧！'}
 };
 function applyKidMode(){
 document.body.classList.toggle('kid', kidMode);
@@ -1460,6 +1689,7 @@ document.getElementById('homeBtn').textContent = '🏠 首页';
 document.getElementById('navVocab').textContent = kidMode ? '👂 Mots' : '👂 生词';
 document.getElementById('navRead').textContent = kidMode ? '🎙️ Lire' : '🎙️ 朗读跟读';
 document.getElementById('navQuiz').textContent = kidMode ? '📝 Écoute' : '📝 理解检查';
+document.getElementById('navRewards').textContent = kidMode ? '🏆 Stickers' : '🏆 奖励';
 document.getElementById('startQuizBtn').textContent = kidMode ? '▶ Go !' : '▶ 开始检查';
 document.querySelector('h1').textContent = kidMode ? '📖 Français' : '📖 法语学习 · P1';
 document.getElementById('playAll').textContent = kidMode ? '🔊 ▶' : '🔊 词库全部读一遍';
@@ -1490,6 +1720,7 @@ d.addEventListener('click', function(){ if (h) speak(h.zh, null, null, 'zh-CN');
 });
 if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){ speechSynthesis.getVoices(); };} catch(e){} }
 applyKidMode();
+renderRewards();
 
 /* ============ 打开时恢复上次的课文 ============ */
 (function restoreLesson(){
