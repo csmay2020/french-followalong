@@ -3,74 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <title>法语学习 · P1：课文 + 目标 + 生词 + 朗读跟读</title>
 <style>
-body{margin:0;background:#f3ede3;color:#3a3128;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root{
+--paper:#FAF5EA;--card:#FFFDF7;--ink:#2E2A24;--ink2:#6B5D4F;--ink3:#9A8A76;
+--line:#E9DFC9;--line2:#DCD2B8;
+--teal:#0F766E;--teal-dk:#0B5E55;--teal-soft:#E2F1EE;--teal-line:#BFDCD6;
+--sun:#F5A623;--sun-soft:#FDF0D3;
+--coral:#E4573D;--coral-dk:#C7432B;--coral-soft:#FBE3DB;
+--green:#5B8C4A;--green-soft:#E7F0DD;
+--amber:#D98E04;
+--disp:"Baloo 2","Nunito",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+--body:"Nunito",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+body{margin:0;background:var(--paper);background-image:radial-gradient(rgba(15,118,110,.07) 1px,transparent 1.4px);background-size:22px 22px;color:var(--ink);font-family:var(--body)}
 .wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
-h1{font-size:20px;margin:4px 0}
-.sub{font-size:13px;color:#7a6a58;line-height:1.6;margin:0 0 12px}
-.nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;background:#f3ede3;padding:10px 0 8px}
-.nav button{flex:1;border:1px solid #e0cfae;background:#fffaf2;color:#8a6d3b;border-radius:12px;padding:12px 2px;font-size:14px;cursor:pointer}
-.nav button.active{background:#e8a04c;color:#fff;border-color:#e8a04c;font-weight:bold}
+h1{font-family:var(--disp);font-size:24px;font-weight:800;margin:4px 0;color:var(--teal-dk);letter-spacing:.2px}
+.sub{font-size:13px;color:var(--ink2);line-height:1.6;margin:0 0 12px}
+.nav{position:sticky;top:0;z-index:10;display:flex;gap:4px;background:rgba(250,245,234,.94);backdrop-filter:blur(6px);padding:10px 0 8px}
+.nav button{flex:1;border:0;background:var(--teal-soft);color:var(--teal-dk);border-radius:999px;padding:11px 2px;font-size:14px;font-weight:700;cursor:pointer}
+.nav button.active{background:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.35)}
 .panel{display:none}
 .panel.active{display:block}
-.card{background:#fffaf2;border:1px solid #e8dcc8;border-radius:14px;padding:14px;margin-top:12px}
-.card h2{font-size:16px;margin:0 0 8px}
-label{font-size:13px;color:#7a6a58;display:block;margin:8px 0 4px}
-input[type=text],textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #e0cfae;border-radius:10px;background:#fff;color:#3a3128;font-size:15px;font-family:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;box-shadow:0 1px 2px rgba(60,45,20,.05),0 8px 24px rgba(60,45,20,.05)}
+.card h2{font-family:var(--disp);font-size:18px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+label{font-size:13px;color:var(--ink2);display:block;margin:8px 0 4px;font-weight:700}
+input[type=text],textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-family:inherit}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
 textarea{min-height:90px;line-height:1.6}
-button{border:0;border-radius:999px;padding:12px 20px;font-size:15px;background:#e8a04c;color:#fff;cursor:pointer;margin-top:10px}
-button.secondary{background:#fff;color:#8a6d3b;border:1px solid #e0cfae;width:auto;padding:7px 13px;font-size:13px;margin:6px 6px 0 0}
-button.ghost{background:#fff;color:#8a6d3b;border:1px solid #e0cfae;font-size:13px;padding:6px 12px;margin-top:6px}
-.sent{border:1px solid #e8dcc8;background:#fff;border-radius:10px;padding:10px;margin-top:8px;font-size:16px;line-height:1.6}
-.sent .fr{font-size:16px}
-.sent .zh{font-size:13px;color:#7a6a58;margin-top:4px}
-.goal{display:flex;gap:8px;align-items:flex-start;border:1px solid #e8dcc8;background:#fff;border-radius:10px;padding:10px;margin-top:8px}
-.goal input[type=checkbox]{margin-top:4px;transform:scale(1.3)}
+button{border:0;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;background:var(--teal);color:#fff;cursor:pointer;margin-top:10px;box-shadow:0 2px 8px rgba(15,118,110,.25)}
+button:active{transform:translateY(1px)}
+button.secondary{background:#fff;color:var(--ink);border:1.5px solid var(--line2);width:auto;padding:7px 13px;font-size:13px;margin:6px 6px 0 0;box-shadow:none}
+button.ghost{background:transparent;color:var(--teal-dk);border:1.5px solid var(--teal-line);font-size:13px;padding:6px 12px;margin-top:6px;box-shadow:none}
+.sent{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;font-size:16px;line-height:1.6}
+.sent .fr{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--ink)}
+.sent .zh{font-size:13px;color:var(--ink2);margin-top:4px}
+.goal{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;margin-top:8px}
+.goal input[type=checkbox]{margin-top:4px;transform:scale(1.3);accent-color:var(--teal)}
 .goal .gt{flex:1;font-size:14px;line-height:1.6}
-.goal .del{border:0;background:none;color:#b08a5a;font-size:18px;cursor:pointer;padding:0 4px}
-.dim{font-size:13px;color:#7a6a58;margin-top:14px;font-weight:bold}
+.goal .del{border:0;background:none;color:var(--ink3);font-size:18px;cursor:pointer;padding:0 4px;box-shadow:none}
+.dim{font-size:13px;color:var(--teal-dk);margin-top:14px;font-weight:800}
 .goalgroup{margin-top:6px}
 .goalgroup .dim{cursor:pointer;user-select:none}
-.goalgroup .dim .arrow{display:inline-block;width:18px;color:#e8a04c}
+.goalgroup .dim .arrow{display:inline-block;width:18px;color:var(--teal)}
 .goalgroup.collapsed .goal{display:none}
-.status{font-size:13px;color:#7a6a58;margin-top:10px;line-height:1.6}
+.status{font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.6}
 .addrow{display:flex;gap:6px;margin-top:8px}
 .addrow input{flex:1}
 .tabs{display:flex;gap:8px;margin-top:4px}
-.tabs button{flex:1;border:1px solid #e0cfae;background:#fff;color:#8a6d3b;border-radius:999px;padding:10px;font-size:14px;cursor:pointer;margin-top:0}
-.tabs button.active{background:#e8a04c;color:#fff;border-color:#e8a04c}
+.tabs button{flex:1;border:1.5px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;padding:10px;font-size:14px;cursor:pointer;margin-top:0;box-shadow:none}
+.tabs button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
 .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.controls input[type=range]{flex:1;min-width:120px}
-.controls input[type=text]{flex:2;min-width:140px;padding:9px;border:1px solid #e0cfae;border-radius:10px;background:#fff;font-size:14px;color:#3a3128}
-.bigbtn{border:0;border-radius:999px;padding:12px 20px;font-size:15px;background:#e8a04c;color:#fff;cursor:pointer;width:100%;margin-top:10px}
-.bigbtn.stop{background:#b08954}
+.controls input[type=range]{flex:1;min-width:120px;accent-color:var(--teal)}
+.controls input[type=text]{flex:2;min-width:140px;padding:9px;border:1.5px solid var(--line2);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
+.bigbtn{border:0;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;background:var(--teal);color:#fff;cursor:pointer;width:100%;margin-top:10px}
+.bigbtn.stop{background:#8A7A63;box-shadow:0 2px 8px rgba(90,70,40,.25)}
 .group{margin-top:16px}
-.group h2{font-size:15px;margin:0 0 4px;cursor:pointer;user-select:none}
-.group h2 .arrow{display:inline-block;width:18px;color:#e8a04c}
+.group h2{font-family:var(--disp);font-size:16px;font-weight:700;margin:0 0 4px;cursor:pointer;user-select:none;color:var(--ink)}
+.group h2 .arrow{display:inline-block;width:18px;color:var(--teal)}
 .group.collapsed .hint,.group.collapsed .words,.group.collapsed .stripbar{display:none}
-.group .hint{font-size:12px;color:#9a8a76;margin:0 0 8px;line-height:1.5}
+.group .hint{font-size:12px;color:var(--ink3);margin:0 0 8px;line-height:1.5}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.word{border:1px solid #e8dcc8;background:#fff;border-radius:12px;padding:12px 10px;cursor:pointer;text-align:center;position:relative}
-.word.playing{border-color:#e8a04c;box-shadow:0 0 0 2px #f3d9ae}
-.word .fr{font-size:19px;font-weight:bold}
-.word .zh{font-size:13px;color:#7a6a58;margin-top:4px}
-.word .zh-spk{border:none;background:none;cursor:pointer;font-size:13px;padding:0 0 0 4px}
-.word .star{position:absolute;top:6px;right:8px;font-size:16px;color:#d8cbb2;background:none;border:0;cursor:pointer;padding:2px}
-.word .star.on{color:#e8a04c}
+.word{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px 12px;cursor:pointer;text-align:center;position:relative}
+.word.playing{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.word .fr{font-family:var(--disp);font-size:21px;font-weight:700;color:var(--teal-dk)}
+.word .zh{font-size:13px;color:var(--ink2);margin-top:4px}
+.word .zh-spk{border:none;background:none;cursor:pointer;font-size:13px;padding:0 0 0 4px;box-shadow:none}
+.word .star{position:absolute;top:6px;right:8px;font-size:16px;color:#D8CDB2;background:none;border:0;cursor:pointer;padding:2px;box-shadow:none}
+.word .star.on{color:var(--sun)}
 .word.learned{opacity:.75}
-.word.learned .fr::after{content:" ✓";color:#7a9a5a;font-size:15px}
-.progress{font-size:13px;color:#7a6a58;margin-top:12px;text-align:center}
-.note{font-size:12px;color:#9a8a76;line-height:1.6;margin-top:10px}
-.empty{font-size:14px;color:#7a6a58;line-height:1.8;text-align:center;padding:28px 10px}
-.readcard{border:1px solid #e8dcc8;background:#fff;border-radius:12px;padding:12px;margin-top:10px}
-.readcard .fr{font-size:18px;line-height:1.7}
+.word.learned .fr::after{content:" ✓";color:var(--green);font-size:15px}
+.progress{font-size:13px;color:var(--ink2);margin-top:12px;text-align:center}
+.note{font-size:12px;color:var(--ink3);line-height:1.6;margin-top:10px}
+.empty{font-size:14px;color:var(--ink2);line-height:1.8;text-align:center;padding:28px 10px}
+.readcard{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-top:10px}
+.readcard .fr{font-family:var(--disp);font-size:19px;font-weight:600;line-height:1.8}
 .readcard .fr .w{cursor:pointer;border-radius:6px;padding:1px 3px}
-.readcard .fr .w:hover{background:#f3e2c2}
-.readcard .fr .w.chunk-on{background:#ffe1ae}
-.pausemark{color:#e8a04c;font-size:13px;cursor:pointer;user-select:none;padding:0 1px}
+.readcard .fr .w:hover{background:var(--teal-soft)}
+.readcard .fr .w.chunk-on{background:#FFE9A8}
+.pausemark{color:var(--teal);font-size:13px;cursor:pointer;user-select:none;padding:0 1px}
 body.kid .pausemark{font-size:20px}
-.rate-row input[type=range]{flex:1}
+.rate-row input[type=range]{flex:1;accent-color:var(--teal)}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip>*{flex:0 0 82%;scroll-snap-align:center}
@@ -79,21 +95,21 @@ body.kid .pausemark{font-size:20px}
 .words.strip .word{flex:0 0 43%;scroll-snap-align:center}
 .stripbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
 .stripbar.single{display:none}
-.strip-arrow{width:38px;height:38px;border-radius:50%;border:1px solid #e0cfae;background:#fff;color:#8a6d3b;font-size:20px;cursor:pointer;padding:0;line-height:1;flex:none}
+.strip-arrow{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--teal-line);background:#fff;color:var(--teal-dk);font-size:20px;cursor:pointer;padding:0;line-height:1;flex:none;box-shadow:none}
 .strip-arrow:disabled{opacity:.35;cursor:default}
-.strip-count{font-size:13px;color:#7a6a58;min-width:52px;text-align:center}
+.strip-count{font-size:13px;color:var(--ink2);min-width:52px;text-align:center;font-weight:700}
 body.kid .strip-arrow{width:46px;height:46px;font-size:24px}
 .sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.sticker{position:relative;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:132px;padding:8px 4px;overflow:hidden;border:2px dashed #e0cfae;background:#f7f1e6;color:#cbb894;font-size:34px}
+.sticker{position:relative;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:132px;padding:8px 4px;overflow:hidden;border:2px dashed var(--line2);background:#F7F1E6;color:#CBB894;font-size:34px}
 .sticker.got{border-style:solid;cursor:pointer}
 .sticker .em{font-size:38px;line-height:1.15}
-.sticker .nm{font-size:13px;font-weight:bold;color:#5a4632;line-height:1.2}
+.sticker .nm{font-family:var(--disp);font-size:13px;font-weight:700;color:#5A4632;line-height:1.2}
 .sticker .pill{font-size:10px;border-radius:999px;padding:1px 8px;color:#fff;margin-top:2px}
-.sticker.r-c .pill{background:#b0a892}
-.sticker.r-r{border-color:#a78bfa;box-shadow:0 0 0 2px #ede9fe,0 4px 14px rgba(139,123,255,.35)}
-.sticker.r-r .pill{background:#8b7bff}
-.sticker.r-l{border-color:#f5b301;box-shadow:0 0 0 2px #fef3c7,0 4px 18px rgba(245,179,1,.5)}
-.sticker.r-l .pill{background:#e8a04c}
+.sticker.r-c .pill{background:#B0A892}
+.sticker.r-r{border-color:#A78BFA;box-shadow:0 0 0 2px #EDE9FE,0 4px 14px rgba(139,123,255,.35)}
+.sticker.r-r .pill{background:#8B7BFF}
+.sticker.r-l{border-color:#F5B301;box-shadow:0 0 0 2px #FEF3C7,0 4px 18px rgba(245,179,1,.5)}
+.sticker.r-l .pill{background:var(--sun)}
 .sticker.r-l .spark{position:absolute;top:4px;right:6px;font-size:14px;animation:twinkle 1.2s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 .sticker.got::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
@@ -106,57 +122,57 @@ body.kid .strip-arrow{width:46px;height:46px;font-size:24px}
 @keyframes cardIn{from{transform:scale(.3) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 #celebrateCard .sticker .em{font-size:64px}
 #celebrateCard .sticker .nm{font-size:16px}
-#celebrate .pop.legendary{border:3px solid #f5b301;box-shadow:0 12px 40px rgba(245,179,1,.45);animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both,glowPulse 1.6s ease-in-out .5s infinite}
+#celebrate .pop.legendary{border:3px solid #F5B301;box-shadow:0 12px 40px rgba(245,179,1,.45);animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both,glowPulse 1.6s ease-in-out .5s infinite}
 @keyframes glowPulse{0%,100%{box-shadow:0 12px 40px rgba(245,179,1,.45)}50%{box-shadow:0 12px 48px rgba(245,179,1,.85)}}
-.lvlbar{height:14px;background:#f3e2c2;border-radius:999px;overflow:hidden;margin-top:10px}
-.lvlbar i{display:block;height:100%;background:#e8a04c;border-radius:999px;transition:width .4s}
-.star-got{color:#e8a04c;font-weight:700}
-#celebrate{position:fixed;inset:0;background:rgba(58,49,40,.55);display:none;align-items:center;justify-content:center;z-index:60;overflow:hidden}
-#celebrate .pop{background:#fffaf2;border-radius:24px;padding:28px 34px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);position:relative;z-index:2;animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.lvlbar{height:14px;background:var(--sun-soft);border-radius:999px;overflow:hidden;margin-top:10px}
+.lvlbar i{display:block;height:100%;background:linear-gradient(90deg,#F5B301,#F07F13);border-radius:999px;transition:width .4s}
+.star-got{color:var(--sun);font-weight:700}
+#celebrate{position:fixed;inset:0;background:rgba(20,45,42,.55);display:none;align-items:center;justify-content:center;z-index:60;overflow:hidden}
+#celebrate .pop{background:var(--card);border-radius:24px;padding:28px 34px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);position:relative;z-index:2;animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes popIn{from{transform:scale(.5) rotate(-5deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 #celebrateBig{font-size:96px;line-height:1.15}
 .confetti{position:absolute;inset:0;pointer-events:none;z-index:1}
 .confetti span{position:absolute;top:-50px;font-size:26px;animation:cfall 2.6s ease-in forwards}
 @keyframes cfall{to{transform:translateY(115vh) rotate(320deg)}}
 body.kid .zhlabel{display:none}
-.readcard .zh{font-size:13px;color:#7a6a58;margin-top:6px}
+.readcard .zh{font-size:13px;color:var(--ink2);margin-top:6px}
 .readcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .readcard .row button{margin-top:0;padding:9px 14px;font-size:14px}
-.readcard .row button.rec{background:#c96f4a}
-.readcard .row button.rec.recording{background:#a33d2a}
+.readcard .row button.rec{background:var(--coral);box-shadow:0 2px 8px rgba(228,87,61,.3)}
+.readcard .row button.rec.recording{background:var(--coral-dk)}
 .readcard audio{width:100%;margin-top:10px}
 .ratebtns{display:flex;gap:8px;margin-top:10px}
-.ratebtns button{flex:1;margin-top:0;padding:9px 4px;font-size:13px;background:#fff;color:#8a6d3b;border:1px solid #e0cfae}
-.ratebtns button.on{background:#e8a04c;color:#fff;border-color:#e8a04c}
-.ratebtns button.good.on{background:#7a9a5a;border-color:#7a9a5a}
-.ratebtns button.bad.on{background:#c96f4a;border-color:#c96f4a}
-.quizq{border:1px solid #e8dcc8;background:#fff;border-radius:12px;padding:12px;margin-top:10px}
+.ratebtns button{flex:1;margin-top:0;padding:9px 4px;font-size:13px;background:#fff;color:var(--ink2);border:1.5px solid var(--line2);box-shadow:none}
+.ratebtns button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ratebtns button.good.on{background:var(--green);border-color:var(--green)}
+.ratebtns button.bad.on{background:var(--coral);border-color:var(--coral)}
+.quizq{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-top:10px}
 .quizq .q{font-size:16px;line-height:1.7}
-.quizq .q .fr{font-weight:bold}
+.quizq .q .fr{font-family:var(--disp);font-weight:700;color:var(--ink)}
 .quizq .opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
-.quizq .opts button{margin-top:0;padding:11px 12px;font-size:14px;background:#fff;color:#3a3128;border:1px solid #e0cfae;text-align:left}
-.quizq .opts button.correct{background:#e6efdc;border-color:#7a9a5a}
-.quizq .opts button.wrong{background:#f6ddd2;border-color:#c96f4a}
+.quizq .opts button{margin-top:0;padding:11px 12px;font-size:14px;background:#fff;color:var(--ink);border:1.5px solid var(--line2);text-align:left;box-shadow:none}
+.quizq .opts button.correct{background:var(--green-soft);border-color:var(--green)}
+.quizq .opts button.wrong{background:var(--coral-soft);border-color:var(--coral)}
 .quizq .opts button:disabled{opacity:.85;cursor:default}
-.quizq .fb{font-size:13px;margin-top:8px;color:#7a6a58;line-height:1.6}
+.quizq .fb{font-size:13px;margin-top:8px;color:var(--ink2);line-height:1.6}
 .diagsec{margin-top:14px}
-.diagsec h3{font-size:15px;margin:0 0 6px}
-.badge{display:inline-block;font-size:11px;border-radius:999px;padding:2px 9px;margin-left:6px;color:#fff}
-.badge.mastered{background:#7a9a5a}
-.badge.partial{background:#e8a04c}
-.badge.weak{background:#c96f4a}
-.badge.nodata{background:#b0a892}
-.tutor{border:1px solid #e8dcc8;background:#fff;border-radius:12px;padding:12px;margin-top:10px}
-.tutor .t{font-size:16px;font-weight:bold}
-.tutor .hint{font-size:14px;color:#7a6a58;line-height:1.7;margin-top:6px}
+.diagsec h3{font-family:var(--disp);font-size:16px;font-weight:700;margin:0 0 6px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;margin-left:6px;color:#fff}
+.badge.mastered{background:var(--green)}
+.badge.partial{background:var(--amber)}
+.badge.weak{background:var(--coral)}
+.badge.nodata{background:#B0A892}
+.tutor{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-top:10px}
+.tutor .t{font-family:var(--disp);font-size:17px;font-weight:700}
+.tutor .hint{font-size:14px;color:var(--ink2);line-height:1.7;margin-top:6px}
 .tutor .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tutor .row button{margin-top:0;padding:9px 14px;font-size:14px}
-.tutor .ans{font-size:15px;line-height:1.7;margin-top:10px;background:#f3ede3;border-radius:10px;padding:10px}
-.kidbtn{width:100%;border:2px solid #e8a04c;background:#fff3df;color:#8a6d3b;border-radius:14px;padding:14px;font-size:19px;font-weight:bold;cursor:pointer;margin:8px 0 2px}
+.tutor .ans{font-size:15px;line-height:1.7;margin-top:10px;background:var(--paper);border-radius:10px;padding:10px}
+.kidbtn{width:100%;border:2px solid var(--teal);background:#fff;color:var(--teal-dk);border-radius:14px;padding:14px;font-size:19px;font-weight:700;cursor:pointer;margin:8px 0 2px;box-shadow:none}
 .kidhelp{display:none}
-body.kid .kidhelp{display:block;width:100%;font-size:20px;padding:12px;margin:0 0 10px;background:#fff3df;border:1px solid #e0cfae;border-radius:12px;color:#8a6d3b;cursor:pointer}
+body.kid .kidhelp{display:block;width:100%;font-size:20px;padding:12px;margin:0 0 10px;background:var(--teal-soft);border:1.5px solid var(--teal-line);border-radius:12px;color:var(--teal-dk);cursor:pointer;box-shadow:none}
 .kidhelp-zh{display:none}
-body.kid .kidhelp-zh{display:block;font-size:14px;color:#7a6a58;text-align:center;margin:-4px 0 10px;cursor:pointer}
+body.kid .kidhelp-zh{display:block;font-size:14px;color:var(--ink2);text-align:center;margin:-4px 0 10px;cursor:pointer}
 body.kid h1{font-size:22px}
 body.kid .wrap > .sub{display:none}
 body.kid .nav button{font-size:17px;padding:16px 2px}
@@ -180,20 +196,21 @@ body.kid .quizq .opts button{font-size:19px;padding:14px}
 .quizq .opts .optrow{display:flex;gap:6px}
 .quizq .opts .optrow .ans{flex:1}
 .quizq .opts .optspk{flex:0 0 46px;text-align:center;font-size:17px}
-.quizq .qspk{border:1px solid #e0cfae;background:#fffaf2;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;margin-left:8px;vertical-align:middle;padding:0}
+.quizq .qspk{border:1px solid var(--line2);background:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;margin-left:8px;vertical-align:middle;padding:0;box-shadow:none;color:var(--teal-dk)}
 body.kid #readProgress,body.kid #quizLast,body.kid #progress{display:none}
 body.kid .hint{display:none}
 .topbtns{display:flex;gap:8px}
 .topbtns .kidbtn{flex:1;width:auto}
-#homeScreen{position:fixed;inset:0;background:#f3ead9;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
-.home-card{background:#fffaf2;border:1px solid #e0cfae;border-radius:18px;padding:30px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 4px 18px rgba(120,90,40,.14)}
+#homeScreen{position:fixed;inset:0;background:linear-gradient(180deg,#FDF8EE 0%,#F6ECD4 100%);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.home-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 32px rgba(60,45,20,.12)}
 .home-emoji{font-size:56px;line-height:1}
-.home-title{font-size:25px;font-weight:700;margin:10px 0 2px;color:#3a3128}
-.home-sub{color:#8a7a5f;margin-bottom:8px;font-size:15px}
-.home-btn{display:block;width:100%;border:1px solid #e0cfae;border-radius:14px;cursor:pointer;margin-top:14px;color:#3a3128;font-size:21px;padding:18px}
-.home-btn.kid{background:#f7e3b8;font-weight:700}
+.home-title{font-family:var(--disp);font-size:26px;font-weight:800;margin:10px 0 2px;color:var(--teal-dk)}
+.home-sub{color:var(--ink2);margin-bottom:8px;font-size:15px}
+.home-btn{display:block;width:100%;border:1.5px solid var(--line2);border-radius:14px;cursor:pointer;margin-top:14px;color:var(--ink);font-size:21px;padding:18px;box-shadow:none}
+.home-btn.kid{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
 .home-btn.parent{background:#fff}
 </style>
+
 </head>
 <body>
 <div id="homeScreen">
@@ -209,7 +226,6 @@ body.kid .hint{display:none}
 <div class="wrap">
 <div class="topbtns"><button id="kidModeBtn" class="kidbtn">🧒 孩子模式</button><button id="homeBtn" class="kidbtn">🏠 首页</button></div>
 <h1>📖 法语学习 · P1</h1>
-<p class="sub">顶部导航切换：📖 课文 → 🎯 学习目标 → 👂 生词听一听 → 🎙️ 朗读跟读 → 📝 理解检查 → 🔍 诊断辅导。课文存到这台设备上，刷新后还在。第 2 周的朗读评估先用录音回放 + 自评顶着，自动打分要等 Azure Key。</p>
 
 <div class="nav">
 <button id="navLesson" class="active">📖 课文</button>
@@ -238,12 +254,17 @@ Je m'étire.</textarea>
 <button id="ocrBtn" class="secondary">📷 拍照/选图识别课文</button>
 <input type="file" id="ocrInput" accept="image/*" style="display:none">
 <div style="margin-top:6px;display:flex;gap:6px;align-items:center">
-<input type="password" id="ocrKey" placeholder="识别 Key（和电脑插件同一个，填一次就行）" style="flex:1;padding:9px;border:1px solid #e0cfae;border-radius:10px;background:#fff">
+<input type="password" id="ocrKey" placeholder="识别 Key（和电脑插件同一个，填一次就行）" style="flex:1;padding:9px;border:1.5px solid #DCD2B8;border-radius:10px;background:#fff">
 <button id="ocrKeyEye" class="secondary" type="button">👁</button>
 </div>
-<p class="note" style="margin:4px 0 0">拍照识别用的是云端服务（和电脑插件同一家），照片横着拍也能自动转正。Key 只存在这台设备的浏览器里，不写进文件；不填也能先试，次数有限。</p>
+<p class="note" style="margin:4px 0 0">拍照识别只认印刷体，拍正、拍亮更准，横着拍也能自动转正；不填 Key 也能先试几次；识别完先检查有没有认错的字。</p>
+<div style="margin-top:10px;display:flex;gap:6px;align-items:center">
+<input type="password" id="deeplProxy" placeholder="翻译代理地址（部署好 Edge Function 后粘贴一次）" style="flex:1;padding:9px;border:1.5px solid #DCD2B8;border-radius:10px;background:#fff">
+<button id="deeplProxyEye" class="secondary" type="button">👁</button>
+<button id="deeplProxyTest" class="ghost" type="button">测试</button>
 </div>
-<p class="note" style="margin-top:8px">拍照识别只认印刷体，手写认不出来；拍得越正、越亮越准。识别完先检查一下有没有认错的字，再点“整理课文”。</p>
+<p class="note" style="margin:4px 0 0">翻译走你自己的 DeepL 代理，不经过谷歌；没填地址时暂时还用原来的免费接口过渡。</p>
+</div>
 <button id="parseBtn">✨ 整理课文，列出学习目标</button>
 <div class="status" id="status">还没整理。先粘贴课文，再点上面这个按钮。</div>
 </div>
@@ -258,12 +279,12 @@ Je m'étire.</textarea>
 <!-- 学习目标 -->
 <div class="panel" id="panel-goals">
 <div class="card" id="goalCard">
-<h2>本次学习目标 <span id="goalCount" style="font-size:13px;color:#7a6a58"></span></h2>
-<p class="sub" style="margin:0">打勾的是这次要学的；点 × 删掉不合适的；下面可以自己加。改完点“保存目标”，下次打开这页还在。</p>
+<h2>本次学习目标 <span id="goalCount" style="font-size:13px;color:#6B5D4F"></span></h2>
+<p class="sub" style="margin:0">改完点“保存目标”，不然下次打开就没了。</p>
 <div id="goals"><p class="empty">还没导入课文。<br>先去「📖 课文」里粘贴一篇课文，点“整理课文”，目标会自动列在这里。</p></div>
 <div class="addrow">
 <input type="text" id="newGoalText" placeholder="自己加一条目标，比如：能说出 magasin 是什么意思">
-<select id="newGoalDim" style="border:1px solid #e0cfae;border-radius:10px;background:#fff;padding:8px">
+<select id="newGoalDim" style="border:1.5px solid #DCD2B8;border-radius:10px;background:#fff;padding:8px">
 <option value="A">朗读</option>
 <option value="B">词汇理解</option>
 <option value="C">阅读理解</option>
@@ -276,17 +297,13 @@ Je m'étire.</textarea>
 <div class="status" id="saveStatus"></div>
 </div>
 
-<div class="card">
-<h2>下一步</h2>
-<p class="sub">第 1 周到这里就完成了。去「🎙️ 朗读跟读」里把每句读一遍、录下来听听。第 3 周是词汇和句子理解检查。</p>
-</div>
 </div>
 
 <!-- 生词听一听 -->
 <div class="panel" id="panel-vocab">
 <div class="card">
 <h2>生词听一听</h2>
-<p class="sub" style="margin:0 0 8px">先听、再跟读。点一下词卡就读出来；⭐ 表示“这个词我会了”，存在这台设备上。</p>
+<p class="sub" style="margin:0 0 8px">点词卡就读出来；⭐ 是“这个词我会了”。</p>
 <button class="kidhelp" data-help="vocab">🔊 Écoute</button>
 <div class="kidhelp-zh" data-help="vocab"></div>
 <div id="lessonWordsBox" style="display:none">
@@ -307,14 +324,14 @@ Je m'étire.</textarea>
 </div>
 <div class="controls">
 <input type="text" id="search" placeholder="搜词：输入法语或中文，比如 chat / 猫">
-<label style="font-size:13px;color:#7a6a58">语速</label>
+<label style="font-size:13px;color:#6B5D4F">语速</label>
 <input type="range" id="rate" class="rate-slider" min="0.5" max="1.2" step="0.1" value="0.7">
-<span id="rateVal" class="rate-val" style="font-size:13px;color:#7a6a58">0.7</span>
+<span id="rateVal" class="rate-val" style="font-size:13px;color:#6B5D4F">0.7</span>
 </div>
 <div class="progress" id="progress"></div>
 <button class="ghost" id="playAll">🔊 词库全部读一遍</button>
 <div id="vocabList"></div>
-<p class="note">发音用这台设备自带的法语语音，不用联网、不用 Key。句子和生词的中文翻译走 Google 免费接口，需要联网。如果点一下没声音，先检查这台设备有没有装法语语音（iPad：设置 → 辅助功能 → 朗读内容 → 声音 → 法语）。</p>
+<p class="note">点一下没声音？先检查这台设备有没有装法语语音（iPad：设置 → 辅助功能 → 朗读内容 → 声音 → 法语）。</p>
 </div>
 </div>
 
@@ -322,20 +339,20 @@ Je m'étire.</textarea>
 <div class="panel" id="panel-read">
 <div class="card">
 <h2>🎙️ 朗读跟读</h2>
-<p class="sub" style="margin:0">一句一句来：先听示范，再点录音读一遍，然后听听自己的录音，最后给自己评一下：读得顺 / 有点卡 / 不会读。点句子里的单词可以单独听它的发音。长句会按停顿一段一段读：句子里的 ⏸ 就是停顿的地方，读到哪一段哪一段会亮起来；点 ⏸ 可以只听它前面那一段。语速用下面的滑杆调，调好会记住，所有页面都按这个速度读。第一次点录音时，浏览器会问能不能用麦克风，点“允许”。</p>
+<p class="sub" style="margin:0">点句子里的单词可以单独听；⏸ 是停顿点，点它只听前面那一段；第一次点录音时，浏览器问麦克风要选“允许”。</p>
 <button class="kidhelp" data-help="read">🔊 Écoute</button>
 <div class="kidhelp-zh" data-help="read"></div>
 <div class="controls rate-row">
-<span class="zhlabel" style="font-size:13px;color:#7a6a58">语速</span>
+<span class="zhlabel" style="font-size:13px;color:#6B5D4F">语速</span>
 <span aria-hidden="true">🐢</span>
 <input type="range" class="rate-slider" min="0.5" max="1.2" step="0.1" value="0.7">
 <span aria-hidden="true">🐇</span>
-<span class="rate-val" style="font-size:13px;color:#7a6a58">0.7</span>
+<span class="rate-val" style="font-size:13px;color:#6B5D4F">0.7</span>
 </div>
 <div class="progress" id="readProgress"></div>
 <div id="readList" class="strip"><p class="empty">还没导入课文。<br>先去「📖 课文」里粘贴一篇课文，点“整理课文”，句子会出现在这里。</p></div>
 <div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><span class="strip-count"></span><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
-<p class="note">录音只存在这次打开的页面里，关掉页面就没了；自评结果会保存，下次打开还在。自动打分（哪个词读错了）要等 Azure Key，现在先用录音回放 + 自评顶着。</p>
+<p class="note">录音只存在这次打开的页面里，关掉页面就没了；自评结果会保存，下次打开还在。</p>
 </div>
 </div>
 
@@ -343,13 +360,13 @@ Je m'étire.</textarea>
 <div class="panel" id="panel-quiz">
 <div class="card">
 <h2>📝 理解检查</h2>
-<p class="sub" style="margin:0">三种小题，点一下就有对错：<b>词义</b>——这个法语词是什么意思；<b>句义</b>——这句话是什么意思；<b>听音选词</b>——听到的是哪个词。答错的会记下来，最下面可以只重练错题。</p>
+<p class="sub" style="margin:0">答错的会记下来，做完可以只重练错题。</p>
 <button class="kidhelp" data-help="quiz">🔊 Écoute</button>
 <div class="kidhelp-zh" data-help="quiz"></div>
 <div class="progress" id="quizProgress"></div>
 <div class="progress" id="quizLast"></div>
 <button class="bigbtn" id="startQuizBtn">▶ 开始检查</button>
-<button class="bigbtn" id="retryWrongBtn" style="display:none;background:#fff;color:#8a6d3b;border:1px solid #e0cfae">🔁 只重练错题</button>
+<button class="bigbtn" id="retryWrongBtn" style="display:none;background:#fff;color:#2E2A24;border:1.5px solid #DCD2B8">🔁 只重练错题</button>
 <div id="quizList" class="strip"></div>
 <div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><span class="strip-count"></span><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
 </div>
@@ -368,14 +385,14 @@ Je m'étire.</textarea>
 <div class="progress zhlabel" id="rewardNext"></div>
 <div class="progress" id="rewardCount"></div>
 <div class="sticker-grid" id="stickerGrid"></div>
-<p class="note zhlabel">答对一道题得 1 颗星，同一道题只奖一次；每满 10 颗星抽 1 张贴纸：普通 6 张、稀有 4 张、传说 2 张（传说最难抽到）；点一张已有的贴纸可以听它的法语名字。集满 12 张。星星和贴纸都存在这台设备上。</p>
+<p class="note zhlabel">答对 1 题得 1 颗星（同一题只奖一次）；满 10 颗星抽 1 张贴纸，共 12 张；点一张贴纸可以听它的法语名字。</p>
 </div>
 </div>
 
 <div class="panel" id="panel-diagnosis">
 <div class="card">
 <h2>🔍 诊断辅导</h2>
-<p class="sub" style="margin:0">根据朗读自评、理解检查和生词星标，算出每个词、每句话的掌握程度。辅导先给提示、不直接给答案：先听、再想，实在想不起来再看答案。</p>
+<p class="sub" style="margin:0">辅导先给提示，不直接给答案。</p>
 <button class="bigbtn" id="refreshDiagBtn">🔄 重新算一遍诊断</button>
 <div id="diagSummary"></div>
 <div id="diagList"></div>
@@ -386,7 +403,7 @@ Je m'étire.</textarea>
 </div>
 <div id="celebrate">
 <div class="confetti"><span style="left:6%">🎉</span><span style="left:18%;animation-delay:.2s">⭐</span><span style="left:32%;animation-delay:.4s">🎈</span><span style="left:45%;animation-delay:.1s">✨</span><span style="left:58%;animation-delay:.5s">🎉</span><span style="left:70%;animation-delay:.3s">⭐</span><span style="left:82%;animation-delay:.6s">🎈</span><span style="left:92%;animation-delay:.15s">✨</span></div>
-<div class="pop"><div id="celebrateBig">🎉</div><div id="celebrateCard"></div><div id="celebrateText" style="font-size:18px;margin-top:8px"></div><div class="zhlabel" style="font-size:13px;color:#9a8a76;margin-top:6px">点一下就收起来</div></div>
+<div class="pop"><div id="celebrateBig">🎉</div><div id="celebrateCard"></div><div id="celebrateText" style="font-size:18px;margin-top:8px"></div></div>
 </div>
 <script>
 /* ============ 顶部导航栏 ============ */
@@ -442,11 +459,22 @@ seen[low] = true; keys.push(w);
 });
 return keys.slice(0, 12);
 }
+// 翻译走自己的 DeepL 代理（Edge Function）：Key 只存在服务端，浏览器调不到 DeepL 直连。
+// 代理地址配好后不再经过谷歌；没配地址时暂时走原来的免费接口过渡（上线前可删）。
 async function translateFr(text){
+var proxy = getProxyUrl();
+if (proxy) {
+  try {
+    var r = await fetch(proxy, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text: text, target_lang: 'ZH'})});
+    var j = await r.json();
+    if (j && j.translation) return j.translation;
+  } catch(e){}
+  return '';
+}
 try {
 var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=zh-CN&dt=t&q=' + encodeURIComponent(text);
-var r = await fetch(url); var j = await r.json();
-return (j[0] || []).map(function(s){ return s[0];}).join('');
+var r2 = await fetch(url); var j2 = await r2.json();
+return (j2[0] || []).map(function(s){ return s[0];}).join('');
 } catch(e){ return '';}
 }
 function renderSentences(){
@@ -1366,13 +1394,13 @@ function renderDiagnosis(){
   var html = '<div class="card" style="margin-top:12px"><h2>掌握程度总览</h2>'
     + dimSummary(items, 'B', '词汇理解')
     + dimSummary(items, 'A', '朗读与阅读理解')
-    + '<div class="dim">独立运用：证据不足（要等第 5 周独立复测，用新题检查）</div></div>';
+    + '<div class="dim">独立运用：证据不足（等独立复测）</div></div>';
   sumBox.innerHTML = html;
   listBox.innerHTML = '';
   var weak = items.filter(function(x){ return x.state === 'weak' || x.state === 'partial'; });
   if (!weak.length) {
     var allOk = items.every(function(x){ return x.state === 'mastered'; });
-    listBox.innerHTML = '<p class="empty">' + (allOk ? '这篇课文全部已掌握，不用辅导，可以换下一篇了。' : '没有需要辅导的项目。证据不足的项目，先去朗读和理解检查里练一练，数据多了诊断才准。') + '</p>';
+    listBox.innerHTML = '<p class="empty">' + (allOk ? '这篇课文全部已掌握，不用辅导，可以换下一篇了。' : '没有需要辅导的项目。先去朗读和理解检查里练一练，再回来诊断。') + '</p>';
     return;
   }
   var h = document.createElement('div'); h.className = 'diagsec';
@@ -1451,6 +1479,35 @@ function getOcrKey(){
   });
   var eye = document.getElementById('ocrKeyEye');
   if (eye) eye.addEventListener('click', function(){ el.type = (el.type === 'password') ? 'text' : 'password'; });
+})();
+/* ============ DeepL 翻译代理（Edge Function）：Key 只存在 Supabase secret 里 ============ */
+// 地址和 OCR Key 一样的做法：只存这台设备的浏览器里，不写进文件。
+var PROXY_LS = 'french-deepl-proxy';
+function getProxyUrl(){
+  try { return (localStorage.getItem(PROXY_LS) || '').trim(); } catch(e){ return ''; }
+}
+(function initDeeplProxy(){
+  var el = document.getElementById('deeplProxy');
+  if (!el) return;
+  el.value = getProxyUrl();
+  el.addEventListener('change', function(){
+    try { localStorage.setItem(PROXY_LS, el.value.trim()); } catch(e){}
+    status(el.value.trim() ? '翻译代理地址已保存，只存在这台设备上。' : '翻译代理地址已清空，翻译暂时走原来的免费接口。');
+  });
+  var eye = document.getElementById('deeplProxyEye');
+  if (eye) eye.addEventListener('click', function(){ el.type = (el.type === 'password') ? 'text' : 'password'; });
+  var t = document.getElementById('deeplProxyTest');
+  if (t) t.addEventListener('click', async function(){
+    var u = getProxyUrl();
+    if (!u) { status('先粘贴翻译代理地址，再点测试。'); return; }
+    status('正在测试代理…');
+    try {
+      var r = await fetch(u, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:'Bonjour', target_lang:'ZH'})});
+      var j = await r.json();
+      if (j && j.translation) status('代理可用 ✅ Bonjour → ' + j.translation);
+      else status('代理返回了内容，但没有翻译结果（' + (j && j.error ? j.error : '未知错误') + '）。');
+    } catch(e){ status('代理连不上：检查地址有没有粘对、函数有没有部署好。'); }
+  });
 })();
 // 照片先缩到长边 1600 以内再传：手机原图太大，识别服务有大小上限。
 function fileToScaledDataUrl(f){
