@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<title>法语学习 · P1：课文 + 目标 + 生词 + 朗读跟读</title>
+<title>Petit Castor · 小河狸 — 法语学习</title>
 <style>
 :root{
 --paper:#FAF5EA;--card:#FFFDF7;--ink:#2E2A24;--ink2:#6B5D4F;--ink3:#9A8A76;
@@ -146,6 +146,16 @@ body.kid .zhlabel{display:none}
 .ratebtns button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .ratebtns button.good.on{background:var(--green);border-color:var(--green)}
 .ratebtns button.bad.on{background:var(--coral);border-color:var(--coral)}
+.readcard .row button:disabled{opacity:.55;cursor:default}
+.checkres{margin-top:10px;font-size:14px;line-height:1.7}
+.checkres .stars{font-size:19px;letter-spacing:2px}
+.checkres .heard{font-size:12px;color:var(--ink2);margin-top:4px}
+.checkres .wchip{display:inline-block;border-radius:8px;padding:1px 6px;margin:2px 2px 0 0;font-family:var(--disp);font-weight:600;cursor:pointer}
+.checkres .wchip.ok{background:#E3F3E6;color:#2E7D32}
+.checkres .wchip.miss{background:#FFF1CC;color:#8A6D00}
+.checkres .err{color:var(--ink2)}
+body.kid .checkres{font-size:16px}
+body.kid .checkres .wchip{font-size:18px;padding:4px 8px}
 .quizq{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-top:10px}
 .quizq .q{font-size:16px;line-height:1.7}
 .quizq .q .fr{font-family:var(--disp);font-weight:700;color:var(--ink)}
@@ -209,24 +219,30 @@ body.kid .hint{display:none}
 .home-btn{display:block;width:100%;border:1.5px solid var(--line2);border-radius:14px;cursor:pointer;margin-top:14px;color:var(--ink);font-size:21px;padding:18px;box-shadow:none}
 .home-btn.kid{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
 .home-btn.parent{background:#fff}
+.home-logo{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(60,45,20,.18)}
+h1 img{width:34px;height:34px;border-radius:10px;vertical-align:-8px;margin-right:8px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar h1{display:flex;align-items:center;margin:0;white-space:nowrap}
+.topbar .topbtns{flex:none}
+.topbar .topbtns button{white-space:nowrap;padding:9px 16px;font-size:15px;margin:0}
 </style>
 
 </head>
 <body>
 <div id="homeScreen">
   <div class="home-card">
-    <div class="home-emoji">📖</div>
-    <div class="home-title">Français · 法语学习</div>
+    <img class="home-logo" id="homeLogo" alt="Petit Castor 小河狸">
+    <div class="home-title">Petit Castor · 小河狸</div>
     <div class="home-sub">Qui es-tu ? · 你是谁？</div>
     <button class="home-btn kid" id="enterKid">🧒 Enfant · 孩子模式</button>
     <button class="home-btn parent" id="enterParent">👩 Parent · 家长模式</button>
-<div id="homeStars" style="font-size:20px;margin-top:12px">⭐ 0 🌱</div>
   </div>
 </div>
 <div class="wrap">
+<header class="topbar">
+<h1><img id="headLogo" alt=""><span id="headTitle">Petit Castor · 小河狸</span></h1>
 <div class="topbtns"><button id="kidModeBtn" class="kidbtn">🧒 孩子模式</button><button id="homeBtn" class="kidbtn">🏠 首页</button></div>
-<h1>📖 法语学习 · P1</h1>
-
+</header>
 <div class="nav">
 <button id="navLesson" class="active">📖 课文</button>
 <button id="navGoals">🎯 学习目标</button>
@@ -339,7 +355,7 @@ Je m'étire.</textarea>
 <div class="panel" id="panel-read">
 <div class="card">
 <h2>🎙️ 朗读跟读</h2>
-<p class="sub" style="margin:0">点句子里的单词可以单独听；⏸ 是停顿点，点它只听前面那一段；第一次点录音时，浏览器问麦克风要选“允许”。</p>
+<p class="sub" style="margin:0">点句子里的单词可以单独听；⏸ 是停顿点，点它只听前面那一段；点 👂 让我听听你读，读完会告诉你哪些词读对了。第一次点录音或听读时，浏览器问麦克风要选“允许”。</p>
 <button class="kidhelp" data-help="read">🔊 Écoute</button>
 <div class="kidhelp-zh" data-help="read"></div>
 <div class="controls rate-row">
@@ -352,7 +368,7 @@ Je m'étire.</textarea>
 <div class="progress" id="readProgress"></div>
 <div id="readList" class="strip"><p class="empty">还没导入课文。<br>先去「📖 课文」里粘贴一篇课文，点“整理课文”，句子会出现在这里。</p></div>
 <div class="stripbar"><button class="strip-arrow strip-prev" aria-label="上一个">‹</button><span class="strip-count"></span><button class="strip-arrow strip-next" aria-label="下一个">›</button></div>
-<p class="note">录音只存在这次打开的页面里，关掉页面就没了；自评结果会保存，下次打开还在。</p>
+<p class="note">录音只存在这次打开的页面里，关掉页面就没了；自评结果和语音检查的最好成绩会保存，下次打开还在。语音检查用的是浏览器自带的服务，声音不会发到我们的服务器。</p>
 </div>
 </div>
 
@@ -406,6 +422,15 @@ Je m'étire.</textarea>
 <div class="pop"><div id="celebrateBig">🎉</div><div id="celebrateCard"></div><div id="celebrateText" style="font-size:18px;margin-top:8px"></div></div>
 </div>
 <script>
+/* ============ 品牌：Petit Castor · 小河狸（fix32） ============ */
+// logo 以 base64 嵌在文件里，单文件部署不用另带图片；256px 约 10KB。
+var LOGO_SRC = 'data:image/webp;base64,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';
+(function initBrand(){
+var hl = document.getElementById('homeLogo'); if (hl) hl.src = LOGO_SRC;
+var hd = document.getElementById('headLogo'); if (hd) hd.src = LOGO_SRC;
+document.title = 'Petit Castor · 小河狸 — 法语学习';
+var lk = document.createElement('link'); lk.rel = 'icon'; lk.href = LOGO_SRC; document.head.appendChild(lk);
+})();
 /* ============ 顶部导航栏 ============ */
 function switchPanel(name){
 ['lesson','goals','vocab','read','quiz','diagnosis','rewards'].forEach(function(n){
@@ -413,6 +438,7 @@ document.getElementById('panel-' + n).classList.toggle('active', n === name);
 document.getElementById('nav' + n.charAt(0).toUpperCase() + n.slice(1)).classList.toggle('active', n === name);
 });
 if ('speechSynthesis' in window) speechSynthesis.cancel();
+if (typeof activeRecog !== 'undefined' && activeRecog) { try { activeRecog.abort(); } catch(e){} }
 window.scrollTo(0, 0);
 var panel = document.getElementById('panel-' + name);
 if (panel) Array.prototype.forEach.call(panel.querySelectorAll('.strip'), function(st){ refreshStrip(st); });
@@ -920,7 +946,7 @@ playCards(Array.prototype.slice.call(document.querySelectorAll('#lessonWords .wo
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 renderVocab();
 
-/* ============ 朗读跟读（第 2 周，无 Azure 的过渡版） ============ */
+/* ============ 朗读跟读（第 2 周 + 浏览器语音识别检查，fix31） ============ */
 var ratingsKey = 'french-mvp-read-ratings';
 var ratings = {};
 try { ratings = JSON.parse(localStorage.getItem(ratingsKey) || '{}');} catch(e){}
@@ -990,9 +1016,15 @@ var demoBtn = document.createElement('button'); demoBtn.textContent = kidMode ? 
 demoBtn.addEventListener('click', function(){ if (chunks.length > 1) speakChunks(chunks, spanGroups); else speak(s, null);});
 var recBtn = document.createElement('button'); recBtn.className = 'rec'; recBtn.textContent = kidMode ? '🎙️' : '🎙️ 开始录音';
 recBtn.addEventListener('click', function(){ toggleRec(i, recBtn, audioEl);});
-row.appendChild(demoBtn); row.appendChild(recBtn);
+var resBox = document.createElement('div'); resBox.className = 'checkres';
+var checkBtn = document.createElement('button'); checkBtn.textContent = kidMode ? '👂' : '👂 让我听听你读';
+checkBtn.addEventListener('click', function(){ startCheck(i, s, checkBtn, resBox);});
+row.appendChild(demoBtn); row.appendChild(recBtn); row.appendChild(checkBtn);
 var audioEl = document.createElement('audio'); audioEl.controls = true; audioEl.style.display = 'none';
 if (recUrls[i]) { audioEl.src = recUrls[i]; audioEl.style.display = 'block';}
+// 恢复本句语音检查的最好成绩
+var saved = lessonChecks()[i];
+if (saved && saved.words && saved.marks) showCheckResult(resBox, saved, null);
 var rateRow = document.createElement('div'); rateRow.className = 'ratebtns';
 [['good','😊 读得顺'],['ok','😐 有点卡'],['bad','😟 不会读']].forEach(function(opt){
 var b = document.createElement('button');
@@ -1004,7 +1036,7 @@ saveRatings(); renderReadPanel();
 });
 rateRow.appendChild(b);
 });
-card.appendChild(fr); card.appendChild(zh); card.appendChild(row); card.appendChild(audioEl); card.appendChild(rateRow);
+card.appendChild(fr); card.appendChild(zh); card.appendChild(row); card.appendChild(audioEl); card.appendChild(resBox); card.appendChild(rateRow);
 box.appendChild(card);
 });
 updateReadProgress();
@@ -1041,6 +1073,151 @@ audioEl.style.display = 'block';
 mediaRecorder.start();
 btn.textContent = kidMode ? '⏹' : '⏹ 停止录音';
 btn.classList.add('recording');
+}
+
+/* ============ 朗读检查：浏览器自带语音识别（fix31，替代 Azure） ============ */
+/* 思路：孩子点 👂 读一句，浏览器把听到的转成文字，程序逐词比对——只认词、不打音素分。
+   识别是浏览器自带服务（Chrome/Safari），不用账号、不用 Key；iPad 必须用 Safari 打开，Chrome 里没有这个功能。
+   识别会错，所以结果只做鼓励和粗证据：星星 + 读对的词变绿、漏掉的词变黄可点听；诊断里只用它“升级”，不靠它判“需要加强”。 */
+/* --- PURE: read-check (unit-tested, extracted by tests) --- */
+function normTokens(s){
+return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’']/g, ' ').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+}
+function findHeardTok(h, used, lastPos, tok){
+for (var k = lastPos + 1; k < h.length; k++) { if (h[k] === tok && !used[k]) return k; }
+for (var k2 = 0; k2 < h.length; k2++) { if (h[k2] === tok && !used[k2]) return k2; }
+return -1;
+}
+function checkHeard(target, heard){
+var h = normTokens(heard);
+var used = {};
+var lastPos = -1;
+var words = (target || '').split(/\s+/).filter(Boolean);
+var marks = words.map(function(w){
+var sub = normTokens(w);
+if (!sub.length) return null;
+var okAll = true;
+sub.forEach(function(tok){
+var idx = findHeardTok(h, used, lastPos, tok);
+if (idx === -1) okAll = false;
+else { used[idx] = true; if (idx > lastPos) lastPos = idx; }
+});
+return okAll;
+});
+var scored = marks.filter(function(m){ return m !== null; });
+var good = scored.filter(function(m){ return m; }).length;
+return {words: words, marks: marks, good: good, total: scored.length};
+}
+function starsFor(good, total){
+if (!total || good <= 0) return 0;
+if (good >= total) return 3;
+if (good * 3 >= total * 2) return 2;
+if (good * 3 >= total) return 1;
+return 0;
+}
+/* --- /PURE --- */
+var checkKey = 'french-mvp-read-check';
+var readChecks = {};
+try { readChecks = JSON.parse(localStorage.getItem(checkKey) || '{}');} catch(e){}
+function lessonChecks(){
+var name = document.getElementById('lessonName').value;
+if (!readChecks[name]) readChecks[name] = {};
+return readChecks[name];
+}
+function saveCheck(i, res){
+var c = lessonChecks();
+var prev = c[i];
+if (!prev || res.good > prev.good) {
+c[i] = {good: res.good, total: res.total, words: res.words, marks: res.marks, date: new Date().toLocaleDateString()};
+try { localStorage.setItem(checkKey, JSON.stringify(readChecks));} catch(e){}
+}
+}
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var activeRecog = null;
+function resetCheckBtn(btn){
+if (!btn) return;
+btn.disabled = false;
+btn.textContent = kidMode ? '👂' : '👂 让我听听你读';
+}
+var CHECK_ERR = {
+'no-speech': {zh: '没听到声音，再读一次吧。', fr: 'Je n’ai rien entendu. Essaie encore !'},
+'audio-capture': {zh: '没找到麦克风，换个设备或浏览器再试。', fr: 'Je ne trouve pas le micro.'},
+'not-allowed': {zh: '没拿到麦克风权限：点地址栏旁边的🔒或🎙️选“允许”，再试一次。', fr: 'Demande à un adulte d’autoriser le micro.'},
+'network': {zh: '网络有点问题，再试一次。', fr: 'Essaie encore !'},
+'unsupported': {zh: '这台浏览器不支持语音识别：iPad 请用 Safari 打开，电脑请用 Chrome。', fr: 'Essaie avec Safari !'},
+'error': {zh: '没听清，再读一次吧。', fr: 'Je n’ai rien entendu. Essaie encore !'}
+};
+function showCheckResult(box, res, heard){
+if (!box) return;
+box.innerHTML = '';
+if (!res) return;
+var stars = starsFor(res.good, res.total);
+var st = document.createElement('div'); st.className = 'stars';
+st.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+box.appendChild(st);
+var chips = document.createElement('div');
+res.words.forEach(function(w, wi){
+var m = res.marks[wi];
+if (m === null) return;
+var c = document.createElement('span');
+c.className = 'wchip ' + (m ? 'ok' : 'miss');
+c.textContent = w;
+c.addEventListener('click', function(){ speak(w.replace(/[^A-Za-zÀ-ÿ'-]/g, '') || w, null);});
+chips.appendChild(c);
+});
+box.appendChild(chips);
+if (!kidMode) {
+var line = document.createElement('div');
+line.textContent = '读对了 ' + res.good + ' / ' + res.total + ' 个词' + (stars === 3 ? '，太棒了！' : stars === 0 ? '，再听一遍示范，慢慢读一次。' : '，漏掉的词点一下可以听。');
+box.appendChild(line);
+if (heard) { var hd = document.createElement('div'); hd.className = 'heard'; hd.textContent = '我听到的是：' + heard; box.appendChild(hd); }
+}
+}
+function showCheckError(box, kind){
+if (!box) return;
+var e = CHECK_ERR[kind] || CHECK_ERR['error'];
+box.innerHTML = '';
+var d = document.createElement('div'); d.className = 'err';
+if (kidMode) {
+d.textContent = '😕 ' + e.fr;
+d.addEventListener('click', function(){ speak(e.fr, null);});
+} else {
+d.textContent = e.zh;
+}
+box.appendChild(d);
+}
+function startCheck(i, s, btn, box){
+if (!SR) { showCheckError(box, 'unsupported'); return; }
+if (activeRecog) { try { activeRecog.abort(); } catch(e){} }
+var rec = new SR();
+rec.lang = 'fr-FR';
+rec.interimResults = false;
+rec.maxAlternatives = 1;
+activeRecog = rec;
+var done = false;
+btn.disabled = true;
+btn.textContent = kidMode ? '🔴' : '🔴 正在听…';
+rec.onresult = function(ev){
+var heard = '';
+try { heard = ev.results[0][0].transcript || ''; } catch(e){}
+done = true;
+var res = checkHeard(s, heard);
+saveCheck(i, res);
+showCheckResult(box, res, heard);
+};
+rec.onerror = function(ev){
+if (done) return;
+var err = (ev && ev.error) || 'error';
+if (err === 'aborted') return;
+done = true;
+showCheckError(box, err);
+};
+rec.onend = function(){
+if (activeRecog === rec) activeRecog = null;
+if (!done) { done = true; showCheckError(box, 'error'); }
+resetCheckBtn(btn);
+};
+try { rec.start(); } catch(e){ done = true; showCheckError(box, 'error'); resetCheckBtn(btn); }
 }
 
 /* ============ 理解检查（第 3 周） ============ */
@@ -1366,10 +1543,12 @@ function gatherDiagnosis(){
   sentences.forEach(function(s, i){
     var rating = r[i];
     var qs = quizResultFor('sent', s) || quizResultFor('listenSent', s) || quizResultFor('cloze', s);
+    var chk = lessonChecks()[i];
+    var checkOk = chk && chk.total > 0 && chk.good / chk.total >= 0.8;
     var state, why;
-    if (rating === 'good' && qs === 'right') { state = 'mastered'; why = '读得顺，句义也答对了'; }
+    if ((rating === 'good' || checkOk) && qs === 'right') { state = 'mastered'; why = (checkOk && rating !== 'good') ? '语音检查读对了，句义也答对了' : '读得顺，句义也答对了'; }
     else if (rating === 'bad' || qs === 'wrong') { state = 'weak'; why = rating === 'bad' ? '自评是“不会读”' : '句义检查答错了'; }
-    else if (rating === 'good' || qs === 'right' || rating === 'ok') { state = 'partial'; why = rating === 'ok' ? '自评是“有点卡”' : '只有一项证据，还没两边都验证'; }
+    else if (rating === 'good' || qs === 'right' || rating === 'ok' || checkOk || chk) { state = 'partial'; why = checkOk ? '语音检查读对了，再答对句义就掌握了' : chk ? '语音检查听到 ' + chk.good + ' / ' + chk.total + ' 个词' : rating === 'ok' ? '自评是“有点卡”' : '只有一项证据，还没两边都验证'; }
     else { state = 'nodata'; why = '还没读过、也没检查过这句'; }
     items.push({type:'sent', text:s, dim:'A', state:state, why:why, rating:rating, qs:qs});
   });
@@ -1675,7 +1854,6 @@ return true;
 function renderRewards(){
 var stars = loadStars(); var stickers = loadStickers();
 var lv = levelOf(stars); var nx = nextLevelOf(stars);
-var hs = document.getElementById('homeStars'); if (hs) hs.textContent = '⭐ ' + stars + '  ' + lv.emoji;
 var rs = document.getElementById('rewardStars'); if (rs) rs.textContent = '⭐ ' + stars;
 var le = document.getElementById('rewardLevelEmoji'); if (le) le.textContent = lv.emoji;
 var ln = document.getElementById('rewardLevelName'); if (ln) ln.textContent = lv.name;
@@ -1734,7 +1912,7 @@ var kidMode = false;
 try { kidMode = localStorage.getItem('french-kid-mode') === '1';} catch(e){}
 var KID_HELP = {
 vocab: {fr: 'Touche un mot pour l’entendre. Écoute bien !', zh: '点一个词，就能听到它的读音。仔细听！'},
-read: {fr: 'Écoute la phrase. Après, enregistre ta voix. Après, choisis un visage.', zh: '先听这句话，然后录下自己的声音，再选一个表情。'},
+read: {fr: 'Écoute la phrase. Après, lis-la à voix haute. Je t’écoute !', zh: '先听这句话，然后大声读出来，我来听听读得对不对。'},
 quiz: {fr: 'Écoute bien, et choisis la bonne réponse.', zh: '仔细听，选出正确的答案。'},
 rewards: {fr: 'Regarde tes étoiles et tes autocollants !', zh: '看看你的星星和贴纸吧！'}
 };
@@ -1748,7 +1926,7 @@ document.getElementById('navRead').textContent = kidMode ? '🎙️ Lire' : '�
 document.getElementById('navQuiz').textContent = kidMode ? '📝 Écoute' : '📝 理解检查';
 document.getElementById('navRewards').textContent = kidMode ? '🏆 Stickers' : '🏆 奖励';
 document.getElementById('startQuizBtn').textContent = kidMode ? '▶ Go !' : '▶ 开始检查';
-document.querySelector('h1').textContent = kidMode ? '📖 Français' : '📖 法语学习 · P1';
+var ht = document.getElementById('headTitle'); if (ht) ht.textContent = kidMode ? 'Petit Castor' : 'Petit Castor · 小河狸';
 document.getElementById('playAll').textContent = kidMode ? '🔊 ▶' : '🔊 词库全部读一遍';
 document.getElementById('playLessonWords').textContent = kidMode ? '🔊 ▶' : '🔊 本课生词读一遍';
 document.getElementById('retryWrongBtn').textContent = kidMode ? '🔁 Encore' : '🔁 只重练错题';
