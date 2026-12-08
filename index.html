@@ -1284,7 +1284,7 @@ async function buildQuiz(onlyWrong){
   });
   }
   quizQuestions = shuffle(questions);
-  if (kidMode && quizQuestions.length > 10) quizQuestions = quizQuestions.slice(0, 10);
+  if (quizQuestions.length > 10) quizQuestions = quizQuestions.slice(0, 10);
   quizAnswered = 0; quizCorrect = 0;
   document.getElementById('retryWrongBtn').style.display = 'none';
   renderQuiz();
