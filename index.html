@@ -222,7 +222,7 @@ body.kid .hint{display:none}
 .home-logo{width:120px;height:120px;border-radius:28px;box-shadow:0 8px 24px rgba(60,45,20,.18)}
 h1 img{width:34px;height:34px;border-radius:10px;vertical-align:-8px;margin-right:8px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.topbar h1{display:flex;align-items:center;margin:0;white-space:nowrap}
+.topbar h1{display:flex;align-items:center;margin:0;white-space:nowrap;cursor:pointer}
 .topbar .topbtns{flex:none}
 .topbar .topbtns button{white-space:nowrap;padding:9px 16px;font-size:15px;margin:0}
 @media (max-width:600px){
@@ -248,7 +248,7 @@ h1 img{width:34px;height:34px;border-radius:10px;vertical-align:-8px;margin-righ
 <div class="wrap">
 <header class="topbar">
 <h1><img id="headLogo" alt=""><span id="headTitle">Petit Castor · 小河狸</span></h1>
-<div class="topbtns"><button id="kidModeBtn" class="kidbtn">🧒 孩子模式</button><button id="homeBtn" class="kidbtn">🏠 首页</button></div>
+<div class="topbtns"><button id="kidModeBtn" class="kidbtn">🧒 孩子模式</button></div>
 </header>
 <div class="nav">
 <button id="navLesson" class="active">📖 课文</button>
@@ -1927,13 +1927,12 @@ function applyKidMode(){
 document.body.classList.toggle('kid', kidMode);
 try { localStorage.setItem('french-kid-mode', kidMode ? '1' : '0');} catch(e){}
 document.getElementById('kidModeBtn').textContent = kidMode ? '👩 家长模式' : '🧒 孩子模式';
-document.getElementById('homeBtn').textContent = '🏠 首页';
 document.getElementById('navVocab').textContent = kidMode ? '👂 Mots' : '👂 生词';
 document.getElementById('navRead').textContent = kidMode ? '🎙️ Lire' : '🎙️ 朗读跟读';
 document.getElementById('navQuiz').textContent = kidMode ? '📝 Écoute' : '📝 理解检查';
 document.getElementById('navRewards').textContent = kidMode ? '🏆 Stickers' : '🏆 奖励';
 document.getElementById('startQuizBtn').textContent = kidMode ? '▶ Go !' : '▶ 开始检查';
-var ht = document.getElementById('headTitle'); if (ht) ht.textContent = kidMode ? 'Petit Castor' : 'Petit Castor · 小河狸';
+var ht = document.getElementById('headTitle'); if (ht) ht.textContent = 'Petit Castor · 小河狸';
 document.getElementById('playAll').textContent = kidMode ? '🔊 ▶' : '🔊 词库全部读一遍';
 document.getElementById('playLessonWords').textContent = kidMode ? '🔊 ▶' : '🔊 本课生词读一遍';
 document.getElementById('retryWrongBtn').textContent = kidMode ? '🔁 Encore' : '🔁 只重练错题';
@@ -1951,7 +1950,9 @@ window.scrollTo(0, 0);
 }
 document.getElementById('enterKid').addEventListener('click', function(){ enterMode(true); });
 document.getElementById('enterParent').addEventListener('click', function(){ enterMode(false); });
-document.getElementById('homeBtn').addEventListener('click', function(){ document.getElementById('homeScreen').style.display = 'flex'; window.scrollTo(0, 0); });
+// 点 logo/名字回首页（首页按钮已并进 logo，点小河狸就是回首页）
+var brandH1 = document.querySelector('h1');
+if (brandH1) { brandH1.style.cursor = 'pointer'; brandH1.title = '回首页'; brandH1.addEventListener('click', function(){ document.getElementById('homeScreen').style.display = 'flex'; window.scrollTo(0, 0); }); }
 Array.prototype.forEach.call(document.querySelectorAll('.kidhelp'), function(b){
 b.addEventListener('click', function(){ var h = KID_HELP[b.dataset.help]; if (h) speak(h.fr, null);});
 });
