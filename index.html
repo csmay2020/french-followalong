@@ -361,7 +361,7 @@ Je m'étire.</textarea>
 <div class="panel" id="panel-read">
 <div class="card">
 <h2>🎙️ 朗读跟读</h2>
-<p class="sub" style="margin:0">点句子里的单词可以单独听；⏸ 是停顿点，点它只听前面那一段；点 👂 让我听听你读，读完会告诉你哪些词读对了。第一次点录音或听读时，浏览器问麦克风要选“允许”。</p>
+<p class="sub" style="margin:0">点句子里的单词可以单独听；⏸ 是停顿点，点它只听前面那一段；点 👂 让我听听你读，读完会告诉你哪些词读对了。第一次点录音或听读时，浏览器问麦克风要选“允许”。手机请用 Safari 打开，在别的 App 里打开可能一直没反应。</p>
 <button class="kidhelp" data-help="read">🔊 Écoute</button>
 <div class="kidhelp-zh" data-help="read"></div>
 <div class="controls rate-row">
@@ -1150,6 +1150,7 @@ var CHECK_ERR = {
 'audio-capture': {zh: '没找到麦克风，换个设备或浏览器再试。', fr: 'Je ne trouve pas le micro.'},
 'not-allowed': {zh: '没拿到麦克风权限：点地址栏旁边的🔒或🎙️选“允许”，再试一次。', fr: 'Demande à un adulte d’autoriser le micro.'},
 'network': {zh: '网络有点问题，再试一次。', fr: 'Essaie encore !'},
+'timeout': {zh: '等了好久都没反应：请用 Safari 直接打开这个网址再试一次。', fr: 'Essaie avec Safari !'},
 'unsupported': {zh: '这台浏览器不支持语音识别：iPad 请用 Safari 打开，电脑请用 Chrome。', fr: 'Essaie avec Safari !'},
 'error': {zh: '没听清，再读一次吧。', fr: 'Je n’ai rien entendu. Essaie encore !'}
 };
@@ -1197,13 +1198,24 @@ if (!SR) { showCheckError(box, 'unsupported'); return; }
 if (activeRecog) { try { activeRecog.abort(); } catch(e){} }
 var rec = new SR();
 rec.lang = 'fr-FR';
+rec.continuous = false;
 rec.interimResults = false;
 rec.maxAlternatives = 1;
 activeRecog = rec;
 var done = false;
 btn.disabled = true;
 btn.textContent = kidMode ? '🔴' : '🔴 正在听…';
+// 安全兜底：有些手机浏览器（尤其在别的 App 里打开）识别开始后永远不回结果，
+// 15 秒还没动静就主动收尾，别让按钮一直卡在“正在听…”。
+var checkTimer = setTimeout(function(){
+if (done) return;
+done = true;
+try { rec.abort(); } catch(e){}
+showCheckError(box, 'timeout');
+resetCheckBtn(btn);
+}, 15000);
 rec.onresult = function(ev){
+clearTimeout(checkTimer);
 var heard = '';
 try { heard = ev.results[0][0].transcript || ''; } catch(e){}
 done = true;
@@ -1212,6 +1224,7 @@ saveCheck(i, res);
 showCheckResult(box, res, heard);
 };
 rec.onerror = function(ev){
+clearTimeout(checkTimer);
 if (done) return;
 var err = (ev && ev.error) || 'error';
 if (err === 'aborted') return;
@@ -1219,11 +1232,12 @@ done = true;
 showCheckError(box, err);
 };
 rec.onend = function(){
+clearTimeout(checkTimer);
 if (activeRecog === rec) activeRecog = null;
 if (!done) { done = true; showCheckError(box, 'error'); }
 resetCheckBtn(btn);
 };
-try { rec.start(); } catch(e){ done = true; showCheckError(box, 'error'); resetCheckBtn(btn); }
+try { rec.start(); } catch(e){ clearTimeout(checkTimer); done = true; showCheckError(box, 'error'); resetCheckBtn(btn); }
 }
 
 /* ============ 理解检查（第 3 周） ============ */
