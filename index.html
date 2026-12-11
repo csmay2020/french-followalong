@@ -720,20 +720,68 @@ var v = getRate();
 document.querySelectorAll('.rate-slider').forEach(function(el){ el.value = v;});
 document.querySelectorAll('.rate-val').forEach(function(el){ el.textContent = v.toFixed(1);});
 }
+/* fix42：iPhone 上 speechSynthesis 的三个已知坑，之前 speak() 全踩中了——
+   ① cancel() 紧接着 speak()：iOS 常把新句子一起取消，或立刻触发 onend、
+      表现为点一下、卡片闪一下就回到原样、没声音；
+   ② 语音被系统暂停（paused）后 speak() 只进队列不出声，且没有兜底，
+      表现为点了没反应、甚至卡死；“全部读一遍”也因此在半路停住；
+   ③ onend/onerror 永远不回时没有任何超时，playing 状态和接力链永久卡住。
+   修法：cancel 后等 120ms 再 speak；空文本直接回 onend 不发空语音；
+   说话期间每 500ms resume 一次；按文本长度设 5–15 秒兜底超时，
+   超时强制收尾并调 onend；新一次 speak 会让旧句子的 onend 失效，
+   避免旧回调把“全部读一遍”/分段朗读的接力推乱。 */
+var _speakSeq = 0;
+var _speakTimer = null;
+var _speakWatchdog = null;
+var _speakResumeTimer = null;
+function _clearSpeakTimers(){
+if (_speakTimer) { clearTimeout(_speakTimer); _speakTimer = null; }
+if (_speakWatchdog) { clearTimeout(_speakWatchdog); _speakWatchdog = null; }
+if (_speakResumeTimer) { clearInterval(_speakResumeTimer); _speakResumeTimer = null; }
+}
 function speak(text, card, onend, lang){
 if (!('speechSynthesis' in window)) { alert('这台设备不支持语音朗读'); return;}
-window.speechSynthesis.cancel();
+if (!text || !String(text).trim()) { if (onend) onend(); return; }
 lang = lang || 'fr-FR';
+_speakSeq++;
+var mySeq = _speakSeq;
+_clearSpeakTimers();
+if (currentCard) currentCard.classList.remove('playing');
+if (card) { card.classList.add('playing'); currentCard = card; }
+try { window.speechSynthesis.cancel(); } catch(e){}
+_speakTimer = setTimeout(function(){
+_speakTimer = null;
+if (mySeq !== _speakSeq) return;
 var u = new SpeechSynthesisUtterance(text);
 u.lang = lang;
 u.rate = getRate();
-var v = speechSynthesis.getVoices().find(function(x){ return x.lang && x.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0;});
+try {
+var voices = speechSynthesis.getVoices() || [];
+var v = voices.find(function(x){ return x.lang && x.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0;});
 if (v) u.voice = v;
-if (currentCard) currentCard.classList.remove('playing');
-if (card) { card.classList.add('playing'); currentCard = card;}
-u.onend = function(){ if (card) card.classList.remove('playing'); if (onend) onend();};
-u.onerror = function(){ if (card) card.classList.remove('playing'); if (onend) onend();};
-speechSynthesis.speak(u);
+} catch(e){}
+var done = false;
+function finish(){
+if (done || mySeq !== _speakSeq) return;
+done = true;
+_clearSpeakTimers();
+if (card) card.classList.remove('playing');
+if (onend) onend();
+}
+u.onend = finish;
+u.onerror = finish;
+var est = 5000 + String(text).length * 150;
+if (est > 15000) est = 15000;
+_speakWatchdog = setTimeout(finish, est);
+_speakResumeTimer = setInterval(function(){
+try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch(e){}
+}, 500);
+try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch(e){}
+try { speechSynthesis.speak(u); } catch(e){ finish(); return; }
+setTimeout(function(){
+try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch(e){}
+}, 250);
+}, 120);
 }
 function splitChunks(s){
 var words = s.split(/\s+/).filter(Boolean);
@@ -1313,6 +1361,10 @@ function updateQuizProgress(){
 function renderQuiz(){
   var box = document.getElementById('quizList');
   box.innerHTML = '';
+  /* fix42：原来每道听力题进页面时都排一次自动朗读（300+qi*100ms），
+     而 speak() 开头先 cancel()，等于后一道取消前一道，最后只剩一道
+     能出声、其余全被吞掉。改为只自动读第一道听力题，其余点“再听一遍”。 */
+  var autoSpoken = false;
   quizQuestions.forEach(function(q, qi){
     var card = document.createElement('div'); card.className = 'quizq';
     var qt = document.createElement('div'); qt.className = 'q';
@@ -1390,7 +1442,7 @@ function renderQuiz(){
     });
     card.appendChild(qt); card.appendChild(opts);
     box.appendChild(card);
-    if (q.kind === 'listen' || q.kind === 'listenSent' || q.kind === 'picListen') setTimeout(function(){ speak(q.word, null); }, 300 + qi * 100);
+    if ((q.kind === 'listen' || q.kind === 'listenSent' || q.kind === 'picListen') && !autoSpoken) { autoSpoken = true; setTimeout(function(){ speak(q.word, null); }, 300); }
   });
   updateQuizProgress();
   refreshStrip(box);
